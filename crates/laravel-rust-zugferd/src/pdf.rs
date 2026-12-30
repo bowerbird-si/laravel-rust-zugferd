@@ -2,9 +2,10 @@ use crate::{Document, Profile};
 use laravel_rust_pdf_merge_core::{
     filters::decode_ascii_hex,
     parser::PdfParser,
+    reader::PdfReader,
     types::{
-        PdfDictionary as Dict, PdfIndirectRef, PdfValue as V, escape_pdf_name, escape_pdf_string,
-        unescape_pdf_name, unescape_pdf_string,
+        PdfDictionary as Dict, PdfValue as V, escape_pdf_name, escape_pdf_string, unescape_pdf_name,
+        unescape_pdf_string,
     },
 };
 use md5::{Digest, Md5};
@@ -24,11 +25,35 @@ pub struct Attachment {
     /// Original bytes.
     pub data: Vec<u8>,
 }
+impl Attachment {
+    /// Conservative ASCII basename for a download. Use a header encoder.
+    pub fn safe_name(&self) -> String {
+        let name: String = self
+            .name
+            .chars()
+            .map(|c| {
+                if c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_') {
+                    c
+                } else {
+                    '_'
+                }
+            })
+            .collect();
+        let name = name.trim_matches('.');
+        if name.is_empty() {
+            "attachment".into()
+        } else {
+            name[..name.len().min(128)].into()
+        }
+    }
+}
 /// Override metadata before template substitution.
 pub type MetadataCallback<'a> = dyn Fn(&str, &Document, &str) -> String + 'a;
 /// PDF/A-3 identification and attachment options.
 #[derive(Default)]
 pub struct PdfOptions<'a> {
+    /// Permit dropping signatures, forms and optional content settings.
+    pub allow_catalog_loss: bool,
     /// Data, Alternative or Source.
     pub relationship: &'a str,
     /// B by default. A and U require an appropriate source.
@@ -89,7 +114,9 @@ fn filename(v: &V) -> PdfResult<String> {
 }
 struct Walker<'a> {
     p: &'a PdfParser,
-    seen: HashSet<PdfIndirectRef>,
+    seen: HashSet<u32>,
+    streams: HashSet<u32>,
+    raw_left: usize,
     budget: usize,
     left: usize,
     doc: Option<Document>,
@@ -102,7 +129,7 @@ impl Walker<'_> {
         }
         self.budget -= 1;
         if let V::IndirectRef(r) = v
-            && !self.seen.insert(*r)
+            && !self.seen.insert(r.object_number)
         {
             return Ok(());
         }
@@ -133,14 +160,29 @@ impl Walker<'_> {
         if self.files.len() >= 64 {
             return Err(BAD.into());
         }
-        let name = filename(d.get("UF").or_else(|| d.get("F")).ok_or(BAD)?)?;
+        let f = d.get("F").map(filename).transpose()?;
+        let uf = d.get("UF").map(filename).transpose()?;
+        if let (Some(a), Some(b)) = (&f, &uf)
+            && invoice_name(a) != invoice_name(b)
+        {
+            return Err(BAD.into());
+        }
+        let name = uf.or(f).ok_or(BAD)?;
         if name.is_empty() || name.len() > 512 {
             return Err(BAD.into());
         }
         let ef = self.p.resolve(d.get("EF").ok_or(BAD)?)?;
         let e = ef.as_dict()?;
-        let value = self.p.resolve(e.get("F").or_else(|| e.get("UF")).ok_or(BAD)?)?;
+        let reference = e.get("F").or_else(|| e.get("UF")).ok_or(BAD)?;
+        if !self.streams.insert(reference.as_indirect_ref()?.object_number) {
+            return Err(BAD.into());
+        }
+        let value = self
+            .p
+            .get_indirect_object(reference.as_indirect_ref()?.object_number)?
+            .value;
         let stream = value.as_stream()?;
+        self.raw_left = self.raw_left.checked_sub(stream.data.len()).ok_or(BAD)?;
         let data = self.p.unfilter_stream(stream)?;
         self.left = self.left.checked_sub(data.len()).ok_or(BAD)?;
         if invoice_name(&name) {
@@ -155,10 +197,15 @@ impl Walker<'_> {
                     .map(unescape_pdf_name)
                     .unwrap_or_default()
             };
+            let mime = key(&stream.dict, "Subtype");
+            let relationship = key(d, "AFRelationship");
+            if mime.len() > 128 || relationship.len() > 128 {
+                return Err(BAD.into());
+            }
             self.files.push(Attachment {
                 name,
-                mime: key(&stream.dict, "Subtype"),
-                relationship: key(d, "AFRelationship"),
+                mime,
+                relationship,
                 data,
             })
         }
@@ -172,6 +219,8 @@ pub fn read_pdf(src: &[u8]) -> PdfResult<InvoicePdf> {
     let mut w = Walker {
         p: &p,
         seen: HashSet::new(),
+        streams: HashSet::new(),
+        raw_left: src.len() * 2,
         budget: 256,
         left: 32 << 20,
         doc: None,
@@ -269,13 +318,36 @@ impl Writer {
         Ok(n)
     }
 }
+fn page_count(parser: PdfParser) -> PdfResult<usize> {
+    let c = parser.catalog()?;
+    let pages = parser.resolve(c.get("Pages").ok_or(BAD)?)?;
+    if pages.as_dict()?.get("Type").ok_or(BAD)?.as_name()? != "Pages" {
+        return Err(BAD.into());
+    }
+    let reader = PdfReader::new(parser);
+    let count = reader.page_count()?;
+    if count == 0 {
+        return Err(BAD.into());
+    }
+    reader.page(count)?;
+    Ok(count)
+}
 impl Document {
     /// Append a new catalog and files, preserving the original page tree. Validate the output independently.
     pub fn attach_pdf(&self, src: &[u8], o: PdfOptions<'_>) -> PdfResult<Vec<u8>> {
         let p = open(src)?;
         let c = p.catalog()?;
         let pages = c.get("Pages").ok_or(BAD)?.as_indirect_ref()?;
-        let size = p.cross_reference()?.size()?;
+        let table = p.cross_reference()?;
+        let size = table.size()?;
+        if !src.starts_with(b"%PDF-")
+            || (!o.allow_catalog_loss
+                && ["AcroForm", "Perms", "OCProperties"]
+                    .iter()
+                    .any(|k| c.contains_key(k)))
+        {
+            return Err(BAD.into());
+        }
         if !(1..=500000).contains(&size)
             || c.contains_key("AF")
             || c.contains_key("Names")
@@ -283,6 +355,13 @@ impl Document {
         {
             return Err(BAD.into());
         }
+        // Four metadata/catalog objects and two objects per file.
+        for i in size..size + 6 + 2 * o.extra.len() {
+            if table.get_entry(u32::try_from(i)?).is_some() {
+                return Err(BAD.into());
+            }
+        }
+        let count = page_count(p)?;
         let pos = src.windows(9).rposition(|w| w == b"startxref").ok_or(BAD)?;
         let prev = std::str::from_utf8(&src[pos + 9..])?
             .split_whitespace()
@@ -315,13 +394,13 @@ impl Document {
         } else {
             "Invoice"
         };
-        let mut date = header.document_date;
+        let (date, Some("102")) = self.issue_date().ok_or(BAD)? else {
+            return Err(BAD.into());
+        };
         if date.len() != 8 {
-            date = "19700101"
-        }
-        if !date.bytes().all(|b| b.is_ascii_digit()) {
             return Err(BAD.into());
         }
+        crate::builder::date(date)?;
         let iso = format!("{}-{}-{}", &date[..4], &date[4..6], &date[6..]);
         let mut values = vec![
             ("level", level.to_string()),
@@ -385,7 +464,7 @@ impl Document {
         let meta = w.object("<< /Type /Metadata /Subtype /XML", Some(packet.as_bytes()))?;
         let icc = w.object("<< /N 3", Some(include_bytes!("assets/srgb.icc")))?;
         let mut files = o.extra;
-        let mut left = (32usize << 20) - self.xml.len();
+        let mut left = (32usize << 20).checked_sub(self.xml.len()).ok_or(BAD)?;
         for a in &files {
             if a.name.is_empty()
                 || a.name.len() > 255
@@ -439,11 +518,34 @@ impl Document {
             writeln!(w.buf, "{offset:010} 00000 n ")?
         }
         let hash = Md5::digest(&w.buf);
+        let mut first = String::new();
+        if let Some(ids) = table.trailer().get("ID") {
+            let [id, _] = ids.as_array()? else {
+                return Err(BAD.into());
+            };
+            let bytes = match id {
+                V::LiteralString(x) => unescape_pdf_string(x),
+                V::HexString(x) => decode_ascii_hex(x.as_bytes(), 1024)?,
+                _ => return Err(BAD.into()),
+            };
+            if bytes.is_empty() || bytes.len() > 1024 {
+                return Err(BAD.into());
+            }
+            for byte in bytes {
+                write!(first, "{byte:02x}")?
+            }
+        } else {
+            write!(first, "{hash:x}")?
+        }
+
         writeln!(
             w.buf,
-            "trailer\n<< /Size {} /Prev {prev} /Root {root} 0 R /Info {inf} 0 R /ID [<{hash:x}><{hash:x}>] >>\nstartxref\n{start}\n%%EOF",
+            "trailer\n<< /Size {} /Prev {prev} /Root {root} 0 R /Info {inf} 0 R /ID [<{first}><{hash:x}>] >>\nstartxref\n{start}\n%%EOF",
             root + 1
         )?;
+        if page_count(open(&w.buf)?)? != count || read_pdf(&w.buf)?.document.xml() != self.xml() {
+            return Err(BAD.into());
+        }
         Ok(w.buf)
     }
 }

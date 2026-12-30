@@ -16,8 +16,13 @@ Validate the result with veraPDF before distribution. Embedding the invoice
 cannot repair missing fonts, colour spaces or other problems in the source.
 Use a flat invoice PDF. The writer retains the original page tree and replaces
 catalog metadata. Existing name trees and associated files are rejected.
-Do not use signed, encrypted, interactive or tagged PDFs that must retain
-their catalog features.
+The writer rejects forms, signature permissions and optional content by default.
+Enabling `allow_catalog_loss` discards those catalog entries, invalidates signatures
+and can change which layers are visible. Use an unencrypted, flat source.
+The issue date must be a complete calendar date (format 102, YYYYMMDD).
+
+QuickDescriptor rounds exact decimal amounts half away from zero. For
+example, 14.75 × 41.26 gives 608.59 even when PHP gives 608.58.
 
 
 This page shows how to add laravel-rust-zugferd to a project and where to go from there.
@@ -93,7 +98,11 @@ PDF was rendered from the XML and the recipient requires that relationship.
 The default conformance level is B. Templates support `%s`, `%%` and
 `%1$s` through `%4$s` for invoice number, document kind, seller and date.
 A nonempty metadata callback result takes priority. Additional files use
-Supplement by default. Names are metadata. Never open them as paths.
+Supplement by default. Names are metadata. Never use them as paths or in a header.
+Use `safe_name()` for an ASCII basename and encode download headers with the framework.
+The writer requires a full date in format 102 (YYYYMMDD). Use `issue_date()`
+to inspect the format. The service upload limit applies to both PDF and XML.
+The reader accepts up to 200,000 XML attributes in total.
 
 The PDF input limit is 64 MiB. The reader limits associated file traversal
 to 256 visits and depth 12, with a combined attachment budget of 32 MiB.
@@ -102,8 +111,10 @@ The PDF parser also bounds object counts, nesting and decompression.
 ## Quick invoices and conversion
 
 Use QuickDescriptor to group line totals, document adjustments and VAT.
-Set the prepaid amount before finishing. Use identical rate strings within
-a VAT group. Settings apply to subsequent fields on a single builder.
+Set the prepaid amount before finishing. Equivalent VAT rates such as
+19 and 19.00 share a group. Set an exemption reason after adding its group.
+Use at most 12 integer digits and six fractional digits for inputs.
+Line amounts round to cents after applying the line adjustment. Settings apply to subsequent fields on a single builder.
 Converting to a narrower profile discards unsupported fields and extensions.
 Check required fields and business rules after conversion. JSON export
 preserves the element order in a tree of names, attributes, text and children.

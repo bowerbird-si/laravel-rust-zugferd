@@ -208,6 +208,7 @@ fn parse_bounded_tree(xml: &str, limits: ReaderLimits) -> Result<XmlNode, Error>
     let mut stack: Vec<XmlNode> = Vec::new();
     let mut root: Option<XmlNode> = None;
     let mut total_elements: usize = 0;
+    let mut remaining_attributes = 200_000usize;
     let mut total_text_bytes: usize = 0;
     let mut first_event = true;
     // The namespace declarations in scope: those of the open elements. A lookup of a name walks all
@@ -255,6 +256,12 @@ fn parse_bounded_tree(xml: &str, limits: ReaderLimits) -> Result<XmlNode, Error>
             Event::Start(e) => {
                 flush!(offset);
                 check_declarations(&e, in_scope, limits)?;
+                remaining_attributes = remaining_attributes
+                    .checked_sub(e.attributes().with_checks(false).count())
+                    .ok_or(Error::LimitExceeded {
+                        kind: LimitKind::MaxTotalAttributes,
+                        limit: 200_000,
+                    })?;
                 let tag = read_tag(&e, &mut bindings, limits, &mut total_text_bytes, offset)?;
                 let node = start_node(
                     tag.namespace,
@@ -273,6 +280,12 @@ fn parse_bounded_tree(xml: &str, limits: ReaderLimits) -> Result<XmlNode, Error>
             Event::Empty(e) => {
                 flush!(offset);
                 check_declarations(&e, in_scope, limits)?;
+                remaining_attributes = remaining_attributes
+                    .checked_sub(e.attributes().with_checks(false).count())
+                    .ok_or(Error::LimitExceeded {
+                        kind: LimitKind::MaxTotalAttributes,
+                        limit: 200_000,
+                    })?;
                 let before = bindings.len();
                 let tag = read_tag(&e, &mut bindings, limits, &mut total_text_bytes, offset)?;
                 bindings.truncate(before);
@@ -1098,6 +1111,8 @@ pub enum LimitKind {
     MaxElements,
     /// Attributes on one element.
     MaxAttributesPerElement,
+    /// Total attributes across all tags.
+    MaxTotalAttributes,
     /// Total text bytes.
     MaxTextBytes,
     /// Active namespace bindings.
@@ -1351,12 +1366,34 @@ impl Document {
     pub fn root(&self) -> Element<'_> {
         Element(&self.root)
     }
-    /// Export an ordered tree retaining repeated elements.
-    pub fn json(&self) -> serde_json::Value {
-        fn walk(x: &XmlNode) -> serde_json::Value {
-            serde_json::json!({"Name":x.local_name,"Text":x.text,"Attributes":x.attributes.iter().map(|(n,v)|serde_json::json!({"Name":n,"Value":v})).collect::<Vec<_>>(),"Children":x.children.iter().map(walk).collect::<Vec<_>>()})
+    /// Stream an ordered tree to a writer, retaining repeated elements.
+    pub fn json(&self, mut output: impl std::io::Write) -> std::io::Result<()> {
+        fn walk(x: &XmlNode, out: &mut dyn std::io::Write) -> std::io::Result<()> {
+            out.write_all(br#"{"Name":"#)?;
+            serde_json::to_writer(&mut *out, &x.local_name)?;
+            out.write_all(br#","Text":"#)?;
+            serde_json::to_writer(&mut *out, &x.text)?;
+            out.write_all(br#","Attributes":["#)?;
+            for (i, (name, value)) in x.attributes.iter().enumerate() {
+                if i > 0 {
+                    out.write_all(b",")?;
+                }
+                out.write_all(br#"{"Name":"#)?;
+                serde_json::to_writer(&mut *out, name)?;
+                out.write_all(br#","Value":"#)?;
+                serde_json::to_writer(&mut *out, value)?;
+                out.write_all(b"}")?;
+            }
+            out.write_all(br#"],"Children":["#)?;
+            for (i, child) in x.children.iter().enumerate() {
+                if i > 0 {
+                    out.write_all(b",")?;
+                }
+                walk(child, out)?;
+            }
+            out.write_all(b"]}")
         }
-        walk(&self.root)
+        walk(&self.root, &mut output)
     }
     /// Keep only fields available in the target profile. Verify the resulting document separately.
     pub fn convert(&self, target: Profile) -> Result<String, Error> {

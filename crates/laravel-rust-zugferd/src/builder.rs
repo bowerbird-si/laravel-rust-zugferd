@@ -108,7 +108,7 @@ fn too_large() -> Error {
         limit: DEFAULT_MAX_XML_BYTES,
     }
 }
-fn date(input: &str) -> Result<String, Error> {
+pub(crate) fn date(input: &str) -> Result<String, Error> {
     let s = if input.len() == 10 && input.as_bytes()[4] == b'-' && input.as_bytes()[7] == b'-' {
         input.replace('-', "")
     } else {

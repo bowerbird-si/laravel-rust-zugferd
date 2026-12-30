@@ -28,8 +28,13 @@ Validate the result with veraPDF before distribution. Embedding the invoice
 cannot repair missing fonts, colour spaces or other problems in the source.
 Use a flat invoice PDF. The writer retains the original page tree and replaces
 catalog metadata. Existing name trees and associated files are rejected.
-Do not use signed, encrypted, interactive or tagged PDFs that must retain
-their catalog features.
+The writer rejects forms, signature permissions and optional content by default.
+Enabling `allow_catalog_loss` discards those catalog entries, invalidates signatures
+and can change which layers are visible. Use an unencrypted, flat source.
+The issue date must be a complete calendar date (format 102, YYYYMMDD).
+
+QuickDescriptor rounds exact decimal amounts half away from zero. For
+example, 14.75 × 41.26 gives 608.59 even when PHP gives 608.58.
 
 ## Quick start
 

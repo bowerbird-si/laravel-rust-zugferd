@@ -9,7 +9,7 @@ use laravel::foundation::ServiceProvider;
 pub struct Config {
     /// Guideline selected by the application.
     pub profile: Profile,
-    /// Upper bound for an XML upload.
+    /// Upper bound for an XML or PDF upload.
     pub max_bytes: usize,
 }
 impl Default for Config {
@@ -31,10 +31,7 @@ impl Service {
     }
     /// Detect the profile and parse a document as in readXmlFromString.
     pub fn read_xml(&self, input: &str) -> Result<Document, Error> {
-        let limit = match self.0.max_bytes {
-            0 => DEFAULT_MAX_XML_BYTES,
-            n => n.min(DEFAULT_MAX_XML_BYTES),
-        };
+        let limit = self.limit();
         Document::read_with_limits(input, ReaderLimits::new().with_max_xml_bytes(limit))
     }
 }
@@ -66,6 +63,12 @@ impl ServiceProvider for Provider {
 }
 
 impl Service {
+    fn limit(&self) -> usize {
+        match self.0.max_bytes {
+            0 => DEFAULT_MAX_XML_BYTES,
+            n => n.min(DEFAULT_MAX_XML_BYTES),
+        }
+    }
     /// Embed XML subject to this service's invoice limit.
     pub fn attach_pdf(
         &self,
@@ -73,10 +76,16 @@ impl Service {
         xml: &str,
         options: crate::pdf::PdfOptions<'_>,
     ) -> crate::pdf::PdfResult<Vec<u8>> {
+        if src.len() > self.limit() {
+            return Err("PDF exceeds upload limit".into());
+        }
         self.read_xml(xml)?.attach_pdf(src, options)
     }
     /// Read an invoice and its associated files.
     pub fn read_pdf(&self, src: &[u8]) -> crate::pdf::PdfResult<crate::pdf::InvoicePdf> {
+        if src.len() > self.limit() {
+            return Err("PDF exceeds upload limit".into());
+        }
         let r = crate::pdf::read_pdf(src)?;
         if self.0.max_bytes > 0 && r.document.xml().len() > self.0.max_bytes {
             return Err("invoice exceeds service limit".into());

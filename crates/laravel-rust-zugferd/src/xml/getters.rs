@@ -9,7 +9,7 @@ pub struct DocumentInformation<'a> {
     pub document_no: &'a str,
     /// The documentTypeCode field.
     pub document_type_code: &'a str,
-    /// The documentDate field.
+    /// Raw date text. Use issue_date() for the format (102 for YYYYMMDD).
     pub document_date: &'a str,
     /// The invoiceCurrency field.
     pub invoice_currency: &'a str,

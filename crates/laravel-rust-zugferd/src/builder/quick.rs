@@ -3,9 +3,9 @@ use crate::{Error, Profile};
 use std::collections::BTreeMap;
 #[derive(Default)]
 struct Vat {
-    lines: f64,
-    charges: f64,
-    discounts: f64,
+    lines: i128,
+    charges: i128,
+    discounts: i128,
     reason: String,
     code: String,
 }
@@ -15,10 +15,36 @@ pub struct QuickDescriptor {
     pub builder: Builder,
     groups: BTreeMap<[String; 3], Vat>,
     order: Vec<[String; 3]>,
-    prepaid: f64,
+    prepaid: i128,
 }
-fn money(v: f64) -> String {
-    format!("{:.2}", (v * 100.).round() / 100.)
+// Inputs have six decimal places. Group balances and totals are in cents.
+const SCALE: i128 = 1_000_000;
+fn money(v: i128) -> String {
+    let sign = if v < 0 { "-" } else { "" };
+    format!("{sign}{}.{:02}", v.unsigned_abs() / 100, v.unsigned_abs() % 100)
+}
+fn round(n: i128, d: i128) -> i128 {
+    let q = n / d;
+    if (n % d).unsigned_abs() * 2 >= d.unsigned_abs() {
+        q + n.signum() * d.signum()
+    } else {
+        q
+    }
+}
+fn cents(n: i128) -> i128 {
+    round(n, SCALE / 100)
+}
+fn parse(s: &str) -> Option<i128> {
+    let s = s.trim();
+    if s.len() > 64 || s.split_once('.').is_some_and(|(_, part)| part.len() > 6) {
+        return None;
+    }
+    let n = crate::decimal::places(s, 6)
+        .ok()?
+        .replace('.', "")
+        .parse::<i128>()
+        .ok()?;
+    (n.unsigned_abs() < 1_000_000_000_000_000_000).then_some(n)
 }
 fn percent<'a>(c: &str, r: &'a str) -> &'a str {
     if c == "O" { "" } else { r }
@@ -30,33 +56,51 @@ impl QuickDescriptor {
             builder: Builder::new(p),
             groups: BTreeMap::new(),
             order: vec![],
-            prepaid: 0.,
+            prepaid: 0,
         }
     }
     fn group(&mut self, c: &str, t: &str, r: &str) -> &mut Vat {
-        let k = [c.to_owned(), t.to_owned(), r.to_owned()];
+        let k = self.key(c, t, r);
         if !self.groups.contains_key(&k) {
             self.order.push(k.clone());
         }
         self.groups.entry(k).or_default()
     }
-    fn num(&mut self, s: &str) -> f64 {
-        if let Ok(v) = s.parse::<f64>()
-            && v.is_finite()
-        {
-            return v;
+    fn key(&mut self, c: &str, t: &str, r: &str) -> [String; 3] {
+        let rate = self.num(r);
+        let sign = if rate < 0 { "-" } else { "" };
+        [
+            c.into(),
+            t.into(),
+            format!("{sign}{}.{:06}", rate.abs() / SCALE, rate.abs() % SCALE),
+        ]
+    }
+    fn num(&mut self, s: &str) -> i128 {
+        parse(s).unwrap_or_else(|| {
+            self.builder.error = Some(Error::InvalidDecimal);
+            0
+        })
+    }
+    fn line(&mut self, price: &str, quantity: &str, adj: i128) -> i128 {
+        // Each input is below 10^18 in magnitude, so the product fits in i128.
+        let total = round(
+            self.num(price) * self.num(quantity) + adj * SCALE,
+            SCALE * SCALE / 100,
+        );
+        if i64::try_from(total).is_err() {
+            self.builder.error = Some(Error::InvalidDecimal);
+            return 0;
         }
-        self.builder.error = Some(Error::InvalidDecimal);
-        0.
+        total
     }
     /// Write tax groups and totals and finish the document.
     pub fn xml(mut self) -> Result<String, Error> {
-        let (mut lines, mut charges, mut discounts, mut tax) = (0., 0., 0., 0.);
+        let (mut lines, mut charges, mut discounts, mut tax) = (0, 0, 0, 0_i128);
         for k in &self.order {
             let v = self.groups.get(k).ok_or(Error::InvalidDecimal)?;
             let basis = v.lines + v.charges - v.discounts;
-            let rate = k[2].parse::<f64>().map_err(|_| Error::InvalidDecimal)?;
-            let amount = (basis * rate).round() / 100.;
+            let rate = parse(&k[2]).ok_or(Error::InvalidDecimal)?;
+            let amount = round(basis.checked_mul(rate).ok_or(Error::InvalidDecimal)?, 100 * SCALE);
             self.builder.apply(
                 "addDocumentTax",
                 &[
@@ -74,14 +118,15 @@ impl QuickDescriptor {
             lines += v.lines;
             charges += v.charges;
             discounts += v.discounts;
-            tax += amount;
+            tax = tax.checked_add(amount).ok_or(Error::InvalidDecimal)?;
         }
         let basis = lines + charges - discounts;
+        let grand = basis.checked_add(tax).ok_or(Error::InvalidDecimal)?;
         self.builder.apply(
             "setDocumentSummation",
             &[
-                &money(basis + tax),
-                &money(basis + tax - self.prepaid),
+                &money(grand),
+                &money(grand.checked_sub(self.prepaid).ok_or(Error::InvalidDecimal)?),
                 &money(lines),
                 &money(charges),
                 &money(discounts),
@@ -431,7 +476,7 @@ impl QuickDescriptor {
         tax_percent: &str,
     ) -> &mut Self {
         let adj = self.num(allowance_charge_amount);
-        let total = ((self.num(unit_price) * self.num(quantity) + adj) * 100.).round() / 100.;
+        let total = self.line(unit_price, quantity, adj);
         self.builder.apply("addNewPosition", &[line_id]);
         self.builder
             .apply("setDocumentPositionProductDetails", &[product_name]);
@@ -448,12 +493,12 @@ impl QuickDescriptor {
         );
         self.builder
             .apply("setDocumentPositionLineSummation", &[&money(total)]);
-        if adj != 0. {
+        if adj != 0 {
             self.builder.apply(
                 "addDocumentPositionAllowanceCharge",
                 &[
-                    &money(adj.abs()),
-                    if adj > 0. { "true" } else { "false" },
+                    &money(cents(adj.abs())),
+                    if adj > 0 { "true" } else { "false" },
                     "",
                     "",
                     "",
@@ -486,7 +531,7 @@ impl QuickDescriptor {
         tax_percent: &str,
     ) -> &mut Self {
         let adj = self.num(charge_amount).abs();
-        let total = ((self.num(unit_price) * self.num(quantity) + adj) * 100.).round() / 100.;
+        let total = self.line(unit_price, quantity, adj);
         self.builder.apply("addNewPosition", &[line_id]);
         self.builder
             .apply("setDocumentPositionProductDetails", &[product_name]);
@@ -503,12 +548,12 @@ impl QuickDescriptor {
         );
         self.builder
             .apply("setDocumentPositionLineSummation", &[&money(total)]);
-        if adj != 0. {
+        if adj != 0 {
             self.builder.apply(
                 "addDocumentPositionAllowanceCharge",
                 &[
-                    &money(adj.abs()),
-                    if adj > 0. { "true" } else { "false" },
+                    &money(cents(adj.abs())),
+                    if adj > 0 { "true" } else { "false" },
                     "",
                     "",
                     "",
@@ -535,7 +580,7 @@ impl QuickDescriptor {
         tax_percent: &str,
     ) -> &mut Self {
         let adj = -self.num(discount_amount).abs();
-        let total = ((self.num(unit_price) * self.num(quantity) + adj) * 100.).round() / 100.;
+        let total = self.line(unit_price, quantity, adj);
         self.builder.apply("addNewPosition", &[line_id]);
         self.builder
             .apply("setDocumentPositionProductDetails", &[product_name]);
@@ -552,12 +597,12 @@ impl QuickDescriptor {
         );
         self.builder
             .apply("setDocumentPositionLineSummation", &[&money(total)]);
-        if adj != 0. {
+        if adj != 0 {
             self.builder.apply(
                 "addDocumentPositionAllowanceCharge",
                 &[
-                    &money(adj.abs()),
-                    if adj > 0. { "true" } else { "false" },
+                    &money(cents(adj.abs())),
+                    if adj > 0 { "true" } else { "false" },
                     "",
                     "",
                     "",
@@ -578,7 +623,7 @@ impl QuickDescriptor {
         tax_category_code: &str,
         tax_percent: &str,
     ) -> &mut Self {
-        let v = self.num(amount);
+        let v = cents(self.num(amount));
         self.builder.add_document_logistics_service_charge(
             description,
             amount,
@@ -601,13 +646,13 @@ impl QuickDescriptor {
         tax_type_code: &str,
         tax_percent: &str,
     ) -> &mut Self {
-        let v = self.num(actual_amount);
-        if v != 0. {
+        let v = cents(self.num(actual_amount));
+        if v != 0 {
             self.builder.apply(
                 "addDocumentAllowanceCharge",
                 &[
                     &money(v.abs()),
-                    if v > 0. { "true" } else { "false" },
+                    if v > 0 { "true" } else { "false" },
                     tax_category_code,
                     tax_type_code,
                     tax_percent,
@@ -621,7 +666,7 @@ impl QuickDescriptor {
                 ],
             );
             let t = self.group(tax_category_code, tax_type_code, tax_percent);
-            if v > 0. { t.charges += v } else { t.discounts -= v }
+            if v > 0 { t.charges += v } else { t.discounts -= v }
         }
         self
     }
@@ -640,7 +685,7 @@ impl QuickDescriptor {
         let b = self.num(basis_amount);
         let v = self.num(percent);
         let type_code = if type_code.is_empty() { "VAT" } else { type_code };
-        let amount = &money(b * v / 100.);
+        let amount = &money(round(b * v, SCALE * SCALE));
         let rate = percent;
         self.builder.apply(
             "addDocumentTax",
@@ -674,7 +719,11 @@ impl QuickDescriptor {
         let v = self.num(calculated_amount);
         let type_code = if type_code.is_empty() { "VAT" } else { type_code };
         let amount = calculated_amount;
-        let rate = &money(v * 100. / b);
+        if b == 0 {
+            self.builder.error = Some(Error::InvalidDecimal);
+            return self;
+        }
+        let rate = &money(round(v * 10000, b));
         self.builder.apply(
             "addDocumentTax",
             &[
@@ -701,7 +750,11 @@ impl QuickDescriptor {
         tax_exemption_reason_code: &str,
         tax_exemption_reason: &str,
     ) -> &mut Self {
-        let v = self.group(tax_category_code, tax_type_code, tax_percent);
+        let key = self.key(tax_category_code, tax_type_code, tax_percent);
+        let Some(v) = self.groups.get_mut(&key) else {
+            self.builder.error = Some(Error::InvalidField("exemption requires an existing VAT group"));
+            return self;
+        };
         v.reason = tax_exemption_reason.into();
         v.code = tax_exemption_reason_code.into();
         self
@@ -709,7 +762,7 @@ impl QuickDescriptor {
     /// Equivalent of doSetPrepaidAmount. Empty strings omit optional arguments.
     #[allow(clippy::too_many_arguments)]
     pub fn set_prepaid_amount(&mut self, total_prepaid_amount: &str) -> &mut Self {
-        self.prepaid = self.num(total_prepaid_amount);
+        self.prepaid = cents(self.num(total_prepaid_amount));
         self
     }
 }
