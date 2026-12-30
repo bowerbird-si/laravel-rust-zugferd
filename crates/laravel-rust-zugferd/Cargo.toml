@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-zugferd"
+description = "Rust port of horstoeko/zugferd: build, read and validate ZUGFeRD and Factur-X invoices in Cross Industry Invoice XML. Community package, not affiliated with Laravel."
+documentation = "https://docs.rs/laravel-rust-zugferd"
+readme = "README.md"
+keywords = ["laravel", "zugferd", "horstoeko"]
+categories = ["web-programming"]
+include = ["src/**", "examples/**", "README.md", "LICENSE", "NOTICE", "Cargo.toml"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

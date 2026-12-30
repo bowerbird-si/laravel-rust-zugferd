@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-zugferd-conformance",
+    "description": "The PHP oracle for laravel-rust-zugferd's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "horstoeko/zugferd": "v1.0.138"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
