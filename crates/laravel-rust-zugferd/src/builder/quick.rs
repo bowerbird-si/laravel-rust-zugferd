@@ -475,7 +475,11 @@ impl QuickDescriptor {
         tax_type_code: &str,
         tax_percent: &str,
     ) -> &mut Self {
-        let adj = self.num(allowance_charge_amount);
+        let adj = if allowance_charge_amount.trim().is_empty() {
+            0
+        } else {
+            self.num(allowance_charge_amount)
+        };
         let total = self.line(unit_price, quantity, adj);
         self.builder.apply("addNewPosition", &[line_id]);
         self.builder

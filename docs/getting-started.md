@@ -1,122 +1,86 @@
 # Getting started
 
-## Turn an invoice PDF into Factur-X in Laravel
+Install the package for Laravel for Rust 0.7.
 
-Enable the `laravel` feature, register `adapter::Provider` and resolve its service. Supply the invoice XML and a matching PDF/A source.
+```sh
+cargo add laravel-rust-zugferd@0.1.0
+```
+
+This example builds a complete invoice, checks it and reads the totals back. It needs no Laravel application.
 
 ```rust
-use laravel_rust_zugferd::{adapter::Service, pdf::PdfResult};
+//! Build a complete invoice, check it and read it back.
 
-fn factur_x(service: &Service, pdf: &[u8], xml: &str) -> PdfResult<Vec<u8>> {
-    service.attach_pdf(pdf, xml, Default::default())
+use laravel_rust_zugferd::{Document, Error, Profile, QuickDescriptor};
+
+fn main() -> Result<(), Error> {
+    let mut invoice = QuickDescriptor::new(Profile::EN16931);
+    invoice
+        .create_invoice("2026-001", "2026-01-15", "EUR", "")
+        .set_supply_chain_event("2026-01-14")
+        .set_seller("Example Studio", "9000", "Gent", "Voorbeeldstraat 1", "BE", "", "", "")
+        .add_seller_tax_registration("BE0000000000", "VA")
+        .set_buyer("Sample Shop", "1000", "Brussels", "Rue Exemple 2", "BE", "PO-17", "", "", "")
+        .add_trade_line_item("1", "Website design", "75.00", "8", "HUR", "", "", "S", "VAT", "21")
+        .add_trade_line_item("2", "Printed manual", "12.50", "2", "C62", "", "", "S", "VAT", "6")
+        .set_payment_terms("Pay within 30 days", "2026-02-14");
+    let xml = invoice.xml()?;
+
+    let document = Document::read(&xml)?;
+    assert!(document.validate().is_empty());
+    let totals = document.get_document_summation();
+    assert_eq!(totals.tax_basis_total_amount, "625.00");
+    assert_eq!(totals.tax_total_amount, "127.50");
+    assert_eq!(totals.grand_total_amount, "752.50");
+    Ok(())
 }
 ```
 
-Validate the result with veraPDF before distribution. Embedding the invoice
-cannot repair missing fonts, colour spaces or other problems in the source.
-Use a flat invoice PDF. The writer retains the original page tree and replaces
-catalog metadata. Existing name trees and associated files are rejected.
-The writer rejects forms, signature permissions and optional content by default.
-Enabling `allow_catalog_loss` discards those catalog entries, invalidates signatures
-and can change which layers are visible. Use an unencrypted, flat source.
-The issue date must be a complete calendar date (format 102, YYYYMMDD).
+`QuickDescriptor` calculates the line totals, the VAT per rate and the invoice totals. Units and tax categories are the
+codes of the standard: `HUR` is an hour, `C62` a piece and `S` the standard VAT category.
 
-QuickDescriptor rounds exact decimal amounts half away from zero. For
-example, 14.75 × 41.26 gives 608.59 even when PHP gives 608.58.
+## Send a hybrid invoice from an application
 
+A hybrid invoice is a normal PDF with the XML inside: people read the PDF, accounting software reads the XML.
 
-This page shows how to add laravel-rust-zugferd to a project and where to go from there.
+Install the package with its `laravel` feature:
 
-Add the crate:
-
-```toml
-[dependencies]
-laravel-rust-zugferd = "0.1"
+```sh
+cargo add laravel-rust-zugferd@0.1.0 --features laravel
 ```
 
-Then follow the quick start in the [README](https://github.com/bowerbird-si/laravel-rust-zugferd#quick-start).
-
-## Choosing a profile
-
-Choose Minimum, Basic WL, Basic, EN 16931, Extended or an XRechnung version
-when creating the builder. A profile controls which fields reach the XML.
-For example, Minimum omits invoice lines. The reader detects the guideline
-from the document context.
-
-Start a position before assigning its product, quantity, unit price, taxes
-and line total. Add document taxes and supply the totals in the invoice
-currency. The builder formats amounts and leaves the arithmetic to you.
-Check the serialization result for errors before sending or storing XML.
-
-## Reading an upload
-
-Limit uploads before buffering them. The default XML limit is 10 MiB.
-The reader rejects DTDs and external entities. An attachment filename is
-metadata supplied by the sender. Choose your own destination if saving it.
-
-Call `Document::read` and iterate over `lines()`, `taxes()`,
-`allowances_and_charges()` and `payment_terms()`. Check `validate()` for
-missing fields. Pass a closure to `validate_with` for official validation.
-
-The callback receives the detected profile and original XML. Select the
-appropriate local rules, disable network access in the validator and return
-an error if validation fails or the tool cannot run. A successful parse
-alone gives no guarantee that a recipient will accept an invoice.
-
-## Reading products and taxes
-
-Use the typed getters for values. For example, after reading the document
-in the quick start, you can list product names and tax amounts separately.
+Add `adapter::Provider` to your application and inject `adapter::Service` in a handler.
 
 ```rust
-for line in document.lines() {
-    println!("{}", line.get_document_position_product_details().name);
-}
-for tax in document.get_document_tax() {
-    println!("{} {}", tax.category_code, tax.calculated_amount);
+use laravel::{
+    container::Inject,
+    http::{Response, StatusCode},
+};
+use laravel_rust_zugferd::{adapter::Service, pdf::PdfOptions};
+
+/// Sends the printed invoice with its XML inside.
+pub async fn download(zugferd: Inject<Service>) -> Result<Response, StatusCode> {
+    let printed = std::fs::read("storage/app/invoices/2026-001.pdf").map_err(|_| StatusCode::NOT_FOUND)?;
+    let xml =
+        std::fs::read_to_string("storage/app/invoices/2026-001.xml").map_err(|_| StatusCode::NOT_FOUND)?;
+    let invoice = zugferd
+        .attach_pdf(&printed, &xml, PdfOptions::default())
+        .map_err(|_| StatusCode::UNPROCESSABLE_ENTITY)?;
+    Ok(Response::new(invoice).with_header("content-type", "application/pdf"))
 }
 ```
 
-A document with a header alone yields no products or taxes. A line with
-a missing product name yields an empty string. Preserve the difference
-between a missing amount and an explicit `0.00` when importing data.
+The source must be a PDF/A file. [Hybrid PDF invoices](hybrid-pdf.md) explains what it has to look like and how
+to read one that you receive.
 
-## Laravel
+## Configuration
 
-Enable the `laravel` feature and register `adapter::Provider`. Resolve
-`adapter::Service` and use `builder()` or `read_xml()`. The default profile
-is EN 16931. Set `ZUGFERD_MAX_BYTES` to tighten the XML upload limit.
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `ZUGFERD_MAX_BYTES` | 10 MiB | Largest invoice XML. It can only be lowered. |
+| `ZUGFERD_MAX_PDF_BYTES` | 32 MiB | Largest PDF. The maximum is 64 MiB. |
 
-## Reading and writing hybrid invoices
+The service builds invoices in the EN 16931 profile. For another profile, call `Builder::new` or
+`QuickDescriptor::new` with it.
 
-Use `pdf::read_pdf` or `Service::read_pdf`. Inspect `document.xml()` and `files`. Configure `PdfOptions` when writing.
-The reader recognizes factur-x.xml, xrechnung.xml, ZUGFeRD-invoice.xml
-and zugferd-invoice.xml. The writer chooses Data for Minimum and Basic WL
-and Alternative for the other profiles. Choose Source explicitly when the
-PDF was rendered from the XML and the recipient requires that relationship.
-
-The default conformance level is B. Templates support `%s`, `%%` and
-`%1$s` through `%4$s` for invoice number, document kind, seller and date.
-A nonempty metadata callback result takes priority. Additional files use
-Supplement by default. Names are metadata. Never use them as paths or in a header.
-Use `safe_name()` for an ASCII basename and encode download headers with the framework.
-The writer requires a full date in format 102 (YYYYMMDD). Use `issue_date()`
-to inspect the format. The service accepts PDF inputs up to 32 MiB by default.
-Set `Config.max_pdf_bytes` or `ZUGFERD_MAX_PDF_BYTES` to raise the PDF limit to at most 64 MiB.
-The separate 10 MiB XML limit also applies to the embedded invoice.
-The reader accepts up to 200,000 XML attributes in total.
-
-The core PDF reader accepts up to 64 MiB. The reader limits associated file traversal
-to 256 visits and depth 12, with a combined attachment budget of 32 MiB.
-The PDF parser also bounds object counts, nesting and decompression.
-
-## Quick invoices and conversion
-
-Use QuickDescriptor to group line totals, document adjustments and VAT.
-Set the prepaid amount before finishing. Equivalent VAT rates such as
-19 and 19.00 share a group. Set an exemption reason after adding its group.
-Use at most 12 integer digits and six fractional digits for inputs.
-Line amounts round to cents after applying the line adjustment. Settings apply to subsequent fields on a single builder.
-Converting to a narrower profile discards unsupported fields and extensions.
-Check required fields and business rules after conversion. JSON export
-preserves the element order in a tree of names, attributes, text and children.
+Continue with [Building and reading invoices](invoices.md).

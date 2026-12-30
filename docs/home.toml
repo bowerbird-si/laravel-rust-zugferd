@@ -1,0 +1,19 @@
+tagline = "Electronic invoices in Laravel for Rust."
+lead = "Build and read ZUGFeRD and Factur-X invoices, the European standard that accounting software understands. Send them as XML or inside a normal PDF."
+install = "cargo add laravel-rust-zugferd@0.1.0"
+
+[[feature]]
+title = "Totals done for you"
+text = "Add lines and discounts. VAT per rate and the invoice totals are exact to the cent."
+
+[[feature]]
+title = "One PDF for people and software"
+text = "Attach the invoice XML to the PDF you already make, as PDF/A-3."
+
+[[feature]]
+title = "Read what you receive"
+text = "Take the lines, taxes and attachments out of an invoice XML or PDF."
+
+[[feature]]
+title = "Every profile"
+text = "From Minimum to Extended, with EN 16931 and XRechnung."

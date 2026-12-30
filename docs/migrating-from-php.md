@@ -21,7 +21,8 @@ an invoice. Supply a plain name ending in .pdf, .png, .jpg, .jpeg, .csv,
 .xlsx or .ods. The extension determines the media type. Check the content
 before serving it to anyone. The attachment getter returns base64 text.
 
-See [the guide](getting-started.md) for validation and Laravel configuration.
+See [Building and reading invoices](invoices.md) for validation and [Getting started](getting-started.md) for the
+Laravel configuration.
 
 ## Ordering calls
 

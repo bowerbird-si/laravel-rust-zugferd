@@ -10,9 +10,9 @@ versioning rules: while the version is `0.x`, a minor release may break, a patch
 
 ### Added
 
-- Embed and read Factur-X invoices and supporting files in PDF.
-- Create quick invoices with grouped VAT, convert profiles and export JSON.
-
-- Build and read ZUGFeRD 2.x and Factur-X invoices as Cross Industry Invoice XML.
-- Check required fields and pass XML to an external validator.
-- Register a Laravel service with profile and upload size defaults.
+- Build and read ZUGFeRD 2.x and Factur-X invoices as Cross Industry Invoice XML, in every profile from Minimum to
+  Extended and XRechnung.
+- `QuickDescriptor` for invoices with line totals, VAT groups and document totals in exact decimals.
+- Embed an invoice and other files in a PDF/A-3 file, and read them back.
+- Check required fields, pass the XML to an external validator, convert between profiles and export JSON.
+- A Laravel service with limits for XML and PDF uploads.

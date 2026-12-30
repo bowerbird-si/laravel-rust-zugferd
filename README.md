@@ -9,57 +9,36 @@ Rust port of [`horstoeko/zugferd`](https://github.com/horstoeko/zugferd): build,
 It aims to produce the same output as the PHP package on Laravel for Rust, and is tested against fixtures
 that PHP itself generates.
 
-Use the XML builder and reader independently or register the service in Laravel.
-
-
-## Turn an invoice PDF into Factur-X in Laravel
-
-Enable the `laravel` feature, register `adapter::Provider` and resolve its service. Supply the invoice XML and a matching PDF/A source.
-
-```rust
-use laravel_rust_zugferd::{adapter::Service, pdf::PdfResult};
-
-fn factur_x(service: &Service, pdf: &[u8], xml: &str) -> PdfResult<Vec<u8>> {
-    service.attach_pdf(pdf, xml, Default::default())
-}
-```
-
-Validate the result with veraPDF before distribution. Embedding the invoice
-cannot repair missing fonts, colour spaces or other problems in the source.
-Use a flat invoice PDF. The writer retains the original page tree and replaces
-catalog metadata. Existing name trees and associated files are rejected.
-The writer rejects forms, signature permissions and optional content by default.
-Enabling `allow_catalog_loss` discards those catalog entries, invalidates signatures
-and can change which layers are visible. Use an unencrypted, flat source.
-The issue date must be a complete calendar date (format 102, YYYYMMDD).
-
-QuickDescriptor rounds exact decimal amounts half away from zero. For
-example, 14.75 × 41.26 gives 608.59 even when PHP gives 608.58.
-
 ## Quick start
 
-```toml
-[dependencies]
-laravel-rust-zugferd = "0.1"
+```sh
+cargo add laravel-rust-zugferd@0.1.0
 ```
 
 ```rust
-//! Build a header and read it back.
+//! Build a complete invoice, check it and read it back.
 
-use laravel_rust_zugferd::{Builder, Document, Error, Profile, SetDocumentInformationInput};
+use laravel_rust_zugferd::{Document, Error, Profile, QuickDescriptor};
 
 fn main() -> Result<(), Error> {
-    let mut invoice = Builder::new(Profile::EN16931);
-    invoice.set_document_information(SetDocumentInformationInput {
-        document_no: "DEMO-1",
-        document_type_code: "380",
-        document_date: "2026-01-15",
-        invoice_currency: "EUR",
-        ..Default::default()
-    });
+    let mut invoice = QuickDescriptor::new(Profile::EN16931);
+    invoice
+        .create_invoice("2026-001", "2026-01-15", "EUR", "")
+        .set_supply_chain_event("2026-01-14")
+        .set_seller("Example Studio", "9000", "Gent", "Voorbeeldstraat 1", "BE", "", "", "")
+        .add_seller_tax_registration("BE0000000000", "VA")
+        .set_buyer("Sample Shop", "1000", "Brussels", "Rue Exemple 2", "BE", "PO-17", "", "", "")
+        .add_trade_line_item("1", "Website design", "75.00", "8", "HUR", "", "", "S", "VAT", "21")
+        .add_trade_line_item("2", "Printed manual", "12.50", "2", "C62", "", "", "S", "VAT", "6")
+        .set_payment_terms("Pay within 30 days", "2026-02-14");
     let xml = invoice.xml()?;
+
     let document = Document::read(&xml)?;
-    assert_eq!(document.get_document_information().document_no, "DEMO-1");
+    assert!(document.validate().is_empty());
+    let totals = document.get_document_summation();
+    assert_eq!(totals.tax_basis_total_amount, "625.00");
+    assert_eq!(totals.tax_total_amount, "127.50");
+    assert_eq!(totals.grand_total_amount, "752.50");
     Ok(())
 }
 ```
@@ -83,12 +62,12 @@ Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/larav
 
 ## Differences from PHP
 
-The example builds only the header. Add the seller, buyer, lines, taxes and totals before validation.
-
-- Supply amounts as decimal strings and dates as `YYYY-MM-DD`. The reader preserves the XML text.
-- Iterate over collections in document order. Attachments stay in memory.
-- Native checks cover required fields. Connect an external validator for XSD and Schematron.
-- The writer appends a PDF/A-3 catalog and associated files. Check conformance independently.
+- Amounts are exact decimals. PHP calculates with floating point and can be a cent off: 14.75 × 41.26 is 608.59 here
+  and 608.58 in PHP.
+- Supply amounts as decimal text and dates as `YYYY-MM-DD`. The reader keeps the text of the XML.
+- Lines, taxes and attachments are lists in document order, in memory. The package never opens or writes files.
+- The built-in check covers required fields. Connect your own validator for schema and business rules.
+- A source PDF with attachments, forms, signatures or layers is refused by default.
 
 ## Installation and configuration
 
@@ -103,7 +82,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-zugferd/blob/main/d
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-20 tests · 229 PHP fixtures · 4 fuzz targets (counted by `kit readme`)
+21 tests · 229 PHP fixtures · 4 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

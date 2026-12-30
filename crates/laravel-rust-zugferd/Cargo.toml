@@ -30,3 +30,4 @@ laravel = ["dep:laravel-rust"]
 
 [dev-dependencies]
 sha2 = "0.10"
+tokio = { version = "1", features = ["macros", "rt"] }
