@@ -103,7 +103,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-zugferd/blob/main/d
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-16 tests · 229 PHP fixtures · 4 fuzz targets (counted by `kit readme`)
+20 tests · 229 PHP fixtures · 4 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
