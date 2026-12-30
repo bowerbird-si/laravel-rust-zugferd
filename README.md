@@ -82,6 +82,9 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-zugferd/blob/main/d
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-zugferd`](https://github.com/bowerbird-si/laravel-go-zugferd): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
