@@ -1,0 +1,82 @@
+//! Register a configured invoice service with Laravel.
+use crate::{Builder, DEFAULT_MAX_XML_BYTES, Document, Error, Profile, ReaderLimits};
+use laravel::config::{Config as LaravelConfig, Env};
+use laravel::container::{Container, Registrar};
+use laravel::foundation::ServiceProvider;
+
+/// Defaults used when building and reading invoices.
+#[derive(Clone, Copy, Debug)]
+pub struct Config {
+    /// Guideline selected by the application.
+    pub profile: Profile,
+    /// Upper bound for an XML upload.
+    pub max_bytes: usize,
+}
+impl Default for Config {
+    fn default() -> Self {
+        Self {
+            profile: Profile::EN16931,
+            max_bytes: DEFAULT_MAX_XML_BYTES,
+        }
+    }
+}
+
+/// XML methods of the PHP ZugferdLaravel facade.
+#[derive(Clone, Copy, Default)]
+pub struct Service(pub Config);
+impl Service {
+    /// Start a new builder using the application's profile.
+    pub fn builder(&self) -> Builder {
+        Builder::new(self.0.profile)
+    }
+    /// Detect the profile and parse a document as in readXmlFromString.
+    pub fn read_xml(&self, input: &str) -> Result<Document, Error> {
+        let limit = match self.0.max_bytes {
+            0 => DEFAULT_MAX_XML_BYTES,
+            n => n.min(DEFAULT_MAX_XML_BYTES),
+        };
+        Document::read_with_limits(input, ReaderLimits::new().with_max_xml_bytes(limit))
+    }
+}
+
+/// Laravel provider for the XML builder and reader.
+///
+/// ```
+/// use laravel_rust_zugferd::adapter::Provider;
+/// let _app=laravel::Application::configure().with_providers(|providers| {
+///     providers.add(Provider);
+/// });
+/// ```
+#[derive(Default, Clone, Copy)]
+pub struct Provider;
+impl ServiceProvider for Provider {
+    fn config(&self, config: &mut LaravelConfig, env: &Env) {
+        let mut defaults = Config::default();
+        if let Some(size) = env.get::<usize>("ZUGFERD_MAX_BYTES") {
+            defaults.max_bytes = size
+        }
+        config.set(defaults);
+    }
+    fn register(&self, app: &mut Registrar) {
+        app.singleton(|app: Container| async move {
+            let cfg = app.config().get::<Config>().copied().unwrap_or_default();
+            Ok(Service(cfg))
+        });
+    }
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn service() -> Result<(), Error> {
+        let service = Service::default();
+        let xml = service.builder().xml()?;
+        assert_eq!(service.read_xml(&xml)?.profile(), Profile::EN16931);
+        let small = Service(Config {
+            max_bytes: 1,
+            ..Default::default()
+        });
+        assert!(matches!(small.read_xml(&xml), Err(Error::LimitExceeded { .. })));
+        Ok(())
+    }
+}

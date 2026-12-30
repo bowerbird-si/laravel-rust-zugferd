@@ -1,0 +1,129 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.5.12",
+        "packages": {
+            "doctrine/instantiator": "2.2.0",
+            "doctrine/lexer": "3.0.3",
+            "goetas-webservices/xsd2php-runtime": "0.2.18",
+            "horstoeko/mimedb": "v1.0.8",
+            "horstoeko/stringmanagement": "v1.0.12",
+            "horstoeko/zugferd": "v1.0.138",
+            "jms/metadata": "2.9.0",
+            "jms/serializer": "3.33.0",
+            "phpstan/phpdoc-parser": "2.6.1",
+            "setasign/fpdf": "1.9.0",
+            "setasign/fpdi": "v2.6.12",
+            "smalot/pdfparser": "v2.15.0",
+            "symfony/deprecation-contracts": "v3.8.1",
+            "symfony/finder": "v8.2.2",
+            "symfony/polyfill-ctype": "v1.37.0",
+            "symfony/polyfill-mbstring": "v1.44.1",
+            "symfony/process": "v8.2.2",
+            "symfony/translation-contracts": "v3.8.1",
+            "symfony/validator": "v8.2.2",
+            "symfony/yaml": "v8.2.2"
+        }
+    },
+    "group": "reader",
+    "cases": [
+        {
+            "id": "reader-empty",
+            "out": {
+                "xml": "",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-foreign",
+            "out": {
+                "xml": "<other/>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-wrong-root",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:other\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-wrong-id-namespace",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:other\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-unknown-guideline",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2099</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownProfileException"
+            }
+        },
+        {
+            "id": "reader-truncated",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndust",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-double-root",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice><CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-prefix-change",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "profile": 2
+            }
+        },
+        {
+            "id": "reader-reference",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:201&#55;</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "profile": 2
+            }
+        },
+        {
+            "id": "reader-mismatched",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-unbound-prefix",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><b:ID>urn:cen.eu:en16931:2017</b:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-bad-reference",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:&unknown;</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "error": "horstoeko\\zugferd\\exception\\ZugferdUnknownXmlContentException"
+            }
+        },
+        {
+            "id": "reader-comment",
+            "out": {
+                "xml": "<!--example--><CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "profile": 2
+            }
+        },
+        {
+            "id": "reader-legacy-minimum",
+            "out": {
+                "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:zugferd.de:2p0:minimum</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>",
+                "profile": 8
+            }
+        }
+    ]
+}

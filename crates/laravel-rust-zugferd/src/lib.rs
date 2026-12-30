@@ -24,3 +24,17 @@ mod tests {
         assert_eq!(super::version(), env!("CARGO_PKG_VERSION"));
     }
 }
+
+mod profile;
+pub use profile::Profile;
+
+mod xml;
+pub use xml::*;
+mod decimal;
+pub use decimal::format_decimal;
+mod builder;
+pub use builder::*;
+
+/// Optional Laravel for Rust bindings for the XML service.
+#[cfg(feature = "laravel")]
+pub mod adapter;

@@ -1,11 +1,12 @@
 <?php
 
 // Runs every case in ../cases through horstoeko/zugferd and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
+// provenance header.
 
 declare(strict_types=1);
 
 require __DIR__ . '/vendor/autoload.php';
+require __DIR__ . "/oracle.php";
 
 $casesDir = dirname(__DIR__) . '/cases';
 $outDir = dirname(__DIR__) . '/fixtures';
@@ -40,7 +41,16 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
 /** @param array<string, mixed> $case */
 function dispatch(array $case): mixed
 {
-    return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
-    };
+    if (isset($case["ops"])) return setterCase($case["ops"]);
+    if (isset($case["xml"])) {
+        try {
+            $reader = \horstoeko\zugferd\ZugferdDocumentReader::readAndGuessFromContent($case["xml"]);
+            return ["xml" => $case["xml"], "profile" => $reader->getProfileId()];
+        } catch (\horstoeko\zugferd\exception\ZugferdUnknownXmlContentException | \horstoeko\zugferd\exception\ZugferdUnknownProfileException $error) {
+            return ["xml" => $case["xml"], "error" => get_class($error)];
+        }
+    }
+    $input = scenario($case['profile'],$case['seed']);
+    $xml = build($input);
+    return ['input'=>$input,'xml'=>$xml,'read'=>inspectInvoice($xml,true)];
 }

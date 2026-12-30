@@ -1,0 +1,169 @@
+{
+  "cases": [
+    {
+      "id": "profile-0-case-0",
+      "profile": 0,
+      "seed": 0
+    },
+    {
+      "id": "profile-0-case-67",
+      "profile": 0,
+      "seed": 67
+    },
+    {
+      "id": "profile-0-case-119",
+      "profile": 0,
+      "seed": 119
+    },
+    {
+      "id": "profile-1-case-0",
+      "profile": 1,
+      "seed": 0
+    },
+    {
+      "id": "profile-1-case-67",
+      "profile": 1,
+      "seed": 67
+    },
+    {
+      "id": "profile-1-case-119",
+      "profile": 1,
+      "seed": 119
+    },
+    {
+      "id": "profile-2-case-0",
+      "profile": 2,
+      "seed": 0
+    },
+    {
+      "id": "profile-2-case-67",
+      "profile": 2,
+      "seed": 67
+    },
+    {
+      "id": "profile-2-case-119",
+      "profile": 2,
+      "seed": 119
+    },
+    {
+      "id": "profile-3-case-0",
+      "profile": 3,
+      "seed": 0
+    },
+    {
+      "id": "profile-3-case-67",
+      "profile": 3,
+      "seed": 67
+    },
+    {
+      "id": "profile-3-case-119",
+      "profile": 3,
+      "seed": 119
+    },
+    {
+      "id": "profile-4-case-0",
+      "profile": 4,
+      "seed": 0
+    },
+    {
+      "id": "profile-4-case-67",
+      "profile": 4,
+      "seed": 67
+    },
+    {
+      "id": "profile-4-case-119",
+      "profile": 4,
+      "seed": 119
+    },
+    {
+      "id": "profile-5-case-0",
+      "profile": 5,
+      "seed": 0
+    },
+    {
+      "id": "profile-5-case-67",
+      "profile": 5,
+      "seed": 67
+    },
+    {
+      "id": "profile-5-case-119",
+      "profile": 5,
+      "seed": 119
+    },
+    {
+      "id": "profile-6-case-0",
+      "profile": 6,
+      "seed": 0
+    },
+    {
+      "id": "profile-6-case-67",
+      "profile": 6,
+      "seed": 67
+    },
+    {
+      "id": "profile-6-case-119",
+      "profile": 6,
+      "seed": 119
+    },
+    {
+      "id": "profile-7-case-0",
+      "profile": 7,
+      "seed": 0
+    },
+    {
+      "id": "profile-7-case-67",
+      "profile": 7,
+      "seed": 67
+    },
+    {
+      "id": "profile-7-case-119",
+      "profile": 7,
+      "seed": 119
+    },
+    {
+      "id": "profile-8-case-0",
+      "profile": 8,
+      "seed": 0
+    },
+    {
+      "id": "profile-8-case-67",
+      "profile": 8,
+      "seed": 67
+    },
+    {
+      "id": "profile-8-case-119",
+      "profile": 8,
+      "seed": 119
+    },
+    {
+      "id": "profile-9-case-0",
+      "profile": 9,
+      "seed": 0
+    },
+    {
+      "id": "profile-9-case-67",
+      "profile": 9,
+      "seed": 67
+    },
+    {
+      "id": "profile-9-case-119",
+      "profile": 9,
+      "seed": 119
+    },
+    {
+      "id": "profile-10-case-0",
+      "profile": 10,
+      "seed": 0
+    },
+    {
+      "id": "profile-10-case-67",
+      "profile": 10,
+      "seed": 67
+    },
+    {
+      "id": "profile-10-case-119",
+      "profile": 10,
+      "seed": 119
+    }
+  ]
+}

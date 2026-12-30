@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "id": "reader-empty",
+      "xml": ""
+    },
+    {
+      "id": "reader-foreign",
+      "xml": "<other/>"
+    },
+    {
+      "id": "reader-wrong-root",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:other\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-wrong-id-namespace",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:other\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-unknown-guideline",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2099</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-truncated",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndust"
+    },
+    {
+      "id": "reader-double-root",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice><CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-prefix-change",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-reference",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:201&#55;</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-mismatched",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-unbound-prefix",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><b:ID>urn:cen.eu:en16931:2017</b:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-bad-reference",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:&unknown;</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-comment",
+      "xml": "<!--example--><CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:cen.eu:en16931:2017</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    },
+    {
+      "id": "reader-legacy-minimum",
+      "xml": "<CrossIndustryInvoice xmlns=\"urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100\" xmlns:a=\"urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100\"><ExchangedDocumentContext><a:GuidelineSpecifiedDocumentContextParameter><a:ID>urn:zugferd.de:2p0:minimum</a:ID></a:GuidelineSpecifiedDocumentContextParameter></ExchangedDocumentContext><ExchangedDocument/><SupplyChainTradeTransaction/></CrossIndustryInvoice>"
+    }
+  ]
+}

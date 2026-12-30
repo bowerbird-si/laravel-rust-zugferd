@@ -1,0 +1,28 @@
+[package]
+name = "laravel-rust-zugferd-fuzz"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+laravel-rust-zugferd = { path = "../crates/laravel-rust-zugferd" }
+
+[[bin]]
+name = "read"
+path = "fuzz_targets/read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "guideline"
+path = "fuzz_targets/guideline.rs"
+test = false
+doc = false
+bench = false
+
+[workspace]
