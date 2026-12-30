@@ -160,8 +160,9 @@ impl Walker<'_> {
         if self.files.len() >= 64 {
             return Err(BAD.into());
         }
-        let f = d.get("F").map(filename).transpose()?;
-        let uf = d.get("UF").map(filename).transpose()?;
+        let name_for = |v: &V| filename(&self.p.resolve(v)?);
+        let f = d.get("F").map(name_for).transpose()?;
+        let uf = d.get("UF").map(name_for).transpose()?;
         if let (Some(a), Some(b)) = (&f, &uf)
             && invoice_name(a) != invoice_name(b)
         {
@@ -173,6 +174,11 @@ impl Walker<'_> {
         }
         let ef = self.p.resolve(d.get("EF").ok_or(BAD)?)?;
         let e = ef.as_dict()?;
+        if let (Some(a), Some(b)) = (e.get("F"), e.get("UF"))
+            && a.as_indirect_ref()? != b.as_indirect_ref()?
+        {
+            return Err(BAD.into());
+        }
         let reference = e.get("F").or_else(|| e.get("UF")).ok_or(BAD)?;
         if !self.streams.insert(reference.as_indirect_ref()?.object_number) {
             return Err(BAD.into());
@@ -332,6 +338,31 @@ fn page_count(parser: PdfParser) -> PdfResult<usize> {
     reader.page(count)?;
     Ok(count)
 }
+// Include unresolved references, so an incremental update cannot give them a new meaning.
+fn highest_reference(v: &V) -> u32 {
+    match v {
+        V::IndirectRef(r) => r.object_number,
+        V::IndirectObject(obj) => obj.object_number.max(highest_reference(&obj.value)),
+        V::Dictionary(d) => highest_in_dict(d),
+        V::Stream(s) => highest_in_dict(&s.dict),
+        V::Array(a) => a.iter().map(highest_reference).max().unwrap_or_default(),
+        _ => 0,
+    }
+}
+fn highest_in_dict(d: &Dict) -> u32 {
+    d.iter()
+        .map(|(_, v)| highest_reference(v))
+        .max()
+        .unwrap_or_default()
+}
+fn file_id(v: &V) -> Option<Vec<u8>> {
+    let bytes = match v {
+        V::LiteralString(x) => unescape_pdf_string(x),
+        V::HexString(x) => decode_ascii_hex(x.as_bytes(), 1024).ok()?,
+        _ => return None,
+    };
+    (1..=1024).contains(&bytes.len()).then_some(bytes)
+}
 impl Document {
     /// Append a new catalog and files, preserving the original page tree. Validate the output independently.
     pub fn attach_pdf(&self, src: &[u8], o: PdfOptions<'_>) -> PdfResult<Vec<u8>> {
@@ -355,12 +386,17 @@ impl Document {
         {
             return Err(BAD.into());
         }
-        // Four metadata/catalog objects and two objects per file.
-        for i in size..size + 6 + 2 * o.extra.len() {
-            if table.get_entry(u32::try_from(i)?).is_some() {
+        let mut highest = highest_in_dict(table.trailer()).max(u32::try_from(size - 1)?);
+        for n in table.object_numbers() {
+            if n as usize >= size {
                 return Err(BAD.into());
             }
+            highest = highest.max(highest_reference(&p.get_indirect_object(n)?.value));
         }
+        if highest >= 500000 {
+            return Err(BAD.into());
+        }
+        let size = highest as usize + 1;
         let count = page_count(p)?;
         let pos = src.windows(9).rposition(|w| w == b"startxref").ok_or(BAD)?;
         let prev = std::str::from_utf8(&src[pos + 9..])?
@@ -519,18 +555,10 @@ impl Document {
         }
         let hash = Md5::digest(&w.buf);
         let mut first = String::new();
-        if let Some(ids) = table.trailer().get("ID") {
-            let [id, _] = ids.as_array()? else {
-                return Err(BAD.into());
-            };
-            let bytes = match id {
-                V::LiteralString(x) => unescape_pdf_string(x),
-                V::HexString(x) => decode_ascii_hex(x.as_bytes(), 1024)?,
-                _ => return Err(BAD.into()),
-            };
-            if bytes.is_empty() || bytes.len() > 1024 {
-                return Err(BAD.into());
-            }
+        if let Some([id, other]) = table.trailer().get("ID").and_then(|v| v.as_array().ok())
+            && let Some(bytes) = file_id(id)
+            && file_id(other).is_some()
+        {
             for byte in bytes {
                 write!(first, "{byte:02x}")?
             }

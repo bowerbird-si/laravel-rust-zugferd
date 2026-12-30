@@ -9,14 +9,17 @@ use laravel::foundation::ServiceProvider;
 pub struct Config {
     /// Guideline selected by the application.
     pub profile: Profile,
-    /// Upper bound for an XML or PDF upload.
+    /// Upper bound for an XML upload.
     pub max_bytes: usize,
+    /// PDF input limit (default 32 MiB, maximum 64 MiB).
+    pub max_pdf_bytes: usize,
 }
 impl Default for Config {
     fn default() -> Self {
         Self {
             profile: Profile::EN16931,
             max_bytes: DEFAULT_MAX_XML_BYTES,
+            max_pdf_bytes: 32 << 20,
         }
     }
 }
@@ -52,6 +55,9 @@ impl ServiceProvider for Provider {
         if let Some(size) = env.get::<usize>("ZUGFERD_MAX_BYTES") {
             defaults.max_bytes = size
         }
+        if let Some(size) = env.get::<usize>("ZUGFERD_MAX_PDF_BYTES") {
+            defaults.max_pdf_bytes = size;
+        }
         config.set(defaults);
     }
     fn register(&self, app: &mut Registrar) {
@@ -63,6 +69,12 @@ impl ServiceProvider for Provider {
 }
 
 impl Service {
+    fn pdf_limit(&self) -> usize {
+        match self.0.max_pdf_bytes {
+            0 => 32 << 20,
+            n => n.min(64 << 20),
+        }
+    }
     fn limit(&self) -> usize {
         match self.0.max_bytes {
             0 => DEFAULT_MAX_XML_BYTES,
@@ -76,14 +88,14 @@ impl Service {
         xml: &str,
         options: crate::pdf::PdfOptions<'_>,
     ) -> crate::pdf::PdfResult<Vec<u8>> {
-        if src.len() > self.limit() {
+        if src.len() > self.pdf_limit() {
             return Err("PDF exceeds upload limit".into());
         }
         self.read_xml(xml)?.attach_pdf(src, options)
     }
     /// Read an invoice and its associated files.
     pub fn read_pdf(&self, src: &[u8]) -> crate::pdf::PdfResult<crate::pdf::InvoicePdf> {
-        if src.len() > self.limit() {
+        if src.len() > self.pdf_limit() {
             return Err("PDF exceeds upload limit".into());
         }
         let r = crate::pdf::read_pdf(src)?;
@@ -102,6 +114,13 @@ mod tests {
         let service = Service::default();
         let xml = service.builder().xml()?;
         assert_eq!(service.read_xml(&xml)?.profile(), Profile::EN16931);
+        assert_eq!(service.pdf_limit(), 32 << 20);
+        let custom = Service(Config {
+            max_bytes: 1,
+            max_pdf_bytes: 48 << 20,
+            ..Default::default()
+        });
+        assert_eq!(custom.pdf_limit(), 48 << 20);
         let small = Service(Config {
             max_bytes: 1,
             ..Default::default()

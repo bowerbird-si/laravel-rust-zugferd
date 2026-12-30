@@ -153,6 +153,29 @@ fn pdf_catalog() -> PdfResult<()> {
     )?;
     assert!(String::from_utf8_lossy(&out).contains("/ID [<0123456789abcdef0123456789abcdef>"));
     assert!(read_pdf(&change(&out, b"/F (factur-x.xml)", b"/F (different.xx)")?).is_err());
+    let mut indirect = change(&out, b"/F (factur-x.xml)", b"/F 7 0 R         ")?;
+    let start = indirect
+        .windows(8)
+        .position(|v| v == b"7 0 obj\n")
+        .ok_or("Info")?
+        + 8;
+    let end = start
+        + indirect[start..]
+            .windows(6)
+            .position(|v| v == b"endobj")
+            .ok_or("endobj")?;
+    indirect[start..end].fill(b' ');
+    indirect[start..start + 14].copy_from_slice(b"(factur-x.xml)");
+    read_pdf(&indirect)?;
+    let varied = change(src, b"/Contents 4 0 R", b"/Contents 9 0 R")?;
+    let varied = change(
+        &varied,
+        b"<0123456789abcdef0123456789abcdef>",
+        b"<                                >",
+    )?;
+    let revised = d.attach_pdf(&varied, Default::default())?;
+    assert!(String::from_utf8_lossy(&revised).contains("xref\n10 6\n"));
+    assert!(read_pdf(&change(&out, b"/UF 10 0 R", b"/UF 11 0 R")?).is_err());
     let a = Attachment {
         name: "../file\\a\r\n:".into(),
         ..Default::default()

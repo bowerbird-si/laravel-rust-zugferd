@@ -85,7 +85,7 @@ between a missing amount and an explicit `0.00` when importing data.
 
 Enable the `laravel` feature and register `adapter::Provider`. Resolve
 `adapter::Service` and use `builder()` or `read_xml()`. The default profile
-is EN 16931. Set `ZUGFERD_MAX_BYTES` to tighten the upload limit.
+is EN 16931. Set `ZUGFERD_MAX_BYTES` to tighten the XML upload limit.
 
 ## Reading and writing hybrid invoices
 
@@ -101,10 +101,12 @@ A nonempty metadata callback result takes priority. Additional files use
 Supplement by default. Names are metadata. Never use them as paths or in a header.
 Use `safe_name()` for an ASCII basename and encode download headers with the framework.
 The writer requires a full date in format 102 (YYYYMMDD). Use `issue_date()`
-to inspect the format. The service upload limit applies to both PDF and XML.
+to inspect the format. The service accepts PDF inputs up to 32 MiB by default.
+Set `Config.max_pdf_bytes` or `ZUGFERD_MAX_PDF_BYTES` to raise the PDF limit to at most 64 MiB.
+The separate 10 MiB XML limit also applies to the embedded invoice.
 The reader accepts up to 200,000 XML attributes in total.
 
-The PDF input limit is 64 MiB. The reader limits associated file traversal
+The core PDF reader accepts up to 64 MiB. The reader limits associated file traversal
 to 256 visits and depth 12, with a combined attachment budget of 32 MiB.
 The PDF parser also bounds object counts, nesting and decompression.
 
