@@ -8,6 +8,9 @@ use crate::Error;
 /// assert_eq!(laravel_rust_zugferd::format_decimal("1.005").ok().as_deref(), Some("1.01"));
 /// ```
 pub fn format_decimal(value: &str) -> Result<String, Error> {
+    places(value, 2)
+}
+pub(crate) fn places(value: &str, n: usize) -> Result<String, Error> {
     let value = value.trim_matches([' ', '\t', '\n', '\r']);
     if value.len() > crate::DEFAULT_MAX_XML_BYTES {
         return Err(Error::InvalidDecimal);
@@ -29,8 +32,9 @@ pub fn format_decimal(value: &str) -> Result<String, Error> {
         digits.extend_from_slice(whole.as_bytes())
     }
     let mut decimals = fraction.bytes();
-    digits.push(decimals.next().unwrap_or(b'0'));
-    digits.push(decimals.next().unwrap_or(b'0'));
+    for _ in 0..n {
+        digits.push(decimals.next().unwrap_or(b'0'));
+    }
     if decimals.next().is_some_and(|b| b >= b'5') {
         for d in digits.iter_mut().rev() {
             if *d != b'9' {
@@ -48,7 +52,7 @@ pub fn format_decimal(value: &str) -> Result<String, Error> {
         if i == 0 && *d == b'0' {
             continue;
         }
-        if i == digits.len() - 2 {
+        if i == digits.len() - n {
             result.push('.')
         }
         result.push(char::from(*d))

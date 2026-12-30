@@ -31,7 +31,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-No external schemas, code lists, validation files, ICC profiles or fonts are bundled.
+The original sRGB profile and XMP packet are MIT licensed by Bowerbird SI. No third-party schemas, code lists, validation files, ICC profiles or fonts are bundled.
 
 horstoeko/zugferd-laravel v1.0.5
 https://github.com/horstoeko/zugferd-laravel

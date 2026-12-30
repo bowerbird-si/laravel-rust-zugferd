@@ -77,3 +77,10 @@ impl Profile {
         }
     }
 }
+
+impl Profile {
+    /// Return the attachment filename, XMP level and version.
+    pub fn pdf_definition(self) -> (&'static str, &'static str, &'static str) {
+        crate::pdf::info(self)
+    }
+}

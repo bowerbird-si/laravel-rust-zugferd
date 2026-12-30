@@ -1,4 +1,8 @@
+mod settings;
+pub use settings::Settings;
+mod quick;
 use crate::{DEFAULT_MAX_XML_BYTES, Error, LimitKind, Profile, format_decimal};
+pub use quick::QuickDescriptor;
 use std::collections::BTreeMap;
 mod layout;
 mod state;
@@ -131,6 +135,7 @@ fn date(input: &str) -> Result<String, Error> {
 
 /// Assemble a CII document in profile order, like ZugferdDocumentBuilder.
 pub struct Builder {
+    settings: Option<Settings>,
     root: Node,
     mask: u8,
     currency: String,
@@ -169,6 +174,7 @@ impl Builder {
         }
         Self {
             root,
+            settings: None,
             mask,
             currency: String::new(),
             tax_amount: String::new(),
@@ -321,7 +327,11 @@ impl Builder {
                             }
                             number.to_string()
                         } else {
-                            format_decimal(v)?
+                            if let Some(s) = &self.settings {
+                                s.number(path, v)?
+                            } else {
+                                format_decimal(v)?
+                            }
                         };
                         &formatted[..]
                     }

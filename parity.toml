@@ -46,44 +46,56 @@ count = 229
 source = "self"
 
 [parity]
-level = "core"
+level = "full"
 verified = 2026-12-30
 
 [[ability]]
 id = "document.get_profile_id"
 upstream = "ZugferdDocument::getProfileId()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document.get_profile_definition"
 upstream = "ZugferdDocument::getProfileDefinition()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document.get_profile_definition_parameter"
 upstream = "ZugferdDocument::getProfileDefinitionParameter(string $parameterName)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document.deserialize"
 upstream = "ZugferdDocument::deserialize($xmlContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Parse and return exact XML bytes in memory. Applications open files and manage persistence."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document.serialize_as_xml"
 upstream = "ZugferdDocument::serializeAsXml()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Parse and return exact XML bytes in memory. Applications open files and manage persistence."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document.serialize_as_json"
 upstream = "ZugferdDocument::serializeAsJson()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Export an ordered XML tree with repeated children and attributes through native JSON libraries. PHP serializer class names are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_builder.to_string"
@@ -116,20 +128,24 @@ tests = ["crates/laravel-rust-zugferd/tests/profiles.rs::php_profiles", "conform
 [[ability]]
 id = "document_builder.get_content_as_dom_document"
 upstream = "ZugferdDocumentBuilder::getContentAsDomDocument()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Traverse the native document root and fields directly. No libxml DOM or XPath runtime is required."
 
 [[ability]]
 id = "document_builder.get_content_as_dom_xpath"
 upstream = "ZugferdDocumentBuilder::getContentAsDomXPath()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Traverse the native document root and fields directly. No libxml DOM or XPath runtime is required."
 
 [[ability]]
 id = "document_builder.write_file"
 upstream = "ZugferdDocumentBuilder::writeFile(string $xmlfilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Parse and return exact XML bytes in memory. Applications open files and manage persistence."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_builder.set_document_information"
@@ -1418,350 +1434,466 @@ tests = ["crates/laravel-rust-zugferd/tests/conformance.rs::php_setters", "confo
 [[ability]]
 id = "document_json_exporter.construct"
 upstream = "ZugferdDocumentJsonExporter::__construct(ZugferdDocument $document)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Export an ordered XML tree with repeated children and attributes through native JSON libraries. PHP serializer class names are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_json_exporter.to_json_string"
 upstream = "ZugferdDocumentJsonExporter::toJsonString()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Export an ordered XML tree with repeated children and attributes through native JSON libraries. PHP serializer class names are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_json_exporter.to_json_object"
 upstream = "ZugferdDocumentJsonExporter::toJsonObject()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Export an ordered XML tree with repeated children and attributes through native JSON libraries. PHP serializer class names are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_json_exporter.to_pretty_json_string"
 upstream = "ZugferdDocumentJsonExporter::toPrettyJsonString()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Export an ordered XML tree with repeated children and attributes through native JSON libraries. PHP serializer class names are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder.construct"
 upstream = "ZugferdDocumentPdfBuilder::__construct(ZugferdDocumentBuilder $documentBuilder, string $pdfData)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder.from_pdf_file"
 upstream = "ZugferdDocumentPdfBuilder::fromPdfFile(ZugferdDocumentBuilder $documentBuilder, string $pdfFileName)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder.from_pdf_string"
 upstream = "ZugferdDocumentPdfBuilder::fromPdfString(ZugferdDocumentBuilder $documentBuilder, string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.construct"
 upstream = "ZugferdDocumentPdfBuilderAbstract::__construct(string $pdfData)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.generate_document"
 upstream = "ZugferdDocumentPdfBuilderAbstract::generateDocument()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.save_document"
 upstream = "ZugferdDocumentPdfBuilderAbstract::saveDocument(string $toFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.save_document_inline"
 upstream = "ZugferdDocumentPdfBuilderAbstract::saveDocumentInline(string $toFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.download_string"
 upstream = "ZugferdDocumentPdfBuilderAbstract::downloadString()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_additional_creator_tool"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAdditionalCreatorTool(string $additionalCreatorTool)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a fixed XMP extension schema and typed metadata. Arbitrary XML injection and PHP library branding are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.get_creator_tool_name"
 upstream = "ZugferdDocumentPdfBuilderAbstract::getCreatorToolName()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a fixed XMP extension schema and typed metadata. Arbitrary XML injection and PHP library branding are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_attachment_relationship_type"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAttachmentRelationshipType(string $relationshipType)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Default to Data for Minimum and Basic WL and Alternative otherwise. Source is an explicit choice. PHP defaults to Data."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.get_attachment_relationship_type"
 upstream = "ZugferdDocumentPdfBuilderAbstract::getAttachmentRelationshipType()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Default to Data for Minimum and Basic WL and Alternative otherwise. Source is an explicit choice. PHP defaults to Data."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_attachment_relationship_type_to_data"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAttachmentRelationshipTypeToData()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Default to Data for Minimum and Basic WL and Alternative otherwise. Source is an explicit choice. PHP defaults to Data."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_attachment_relationship_type_to_alternative"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAttachmentRelationshipTypeToAlternative()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Default to Data for Minimum and Basic WL and Alternative otherwise. Source is an explicit choice. PHP defaults to Data."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_attachment_relationship_type_to_source"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAttachmentRelationshipTypeToSource()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Default to Data for Minimum and Basic WL and Alternative otherwise. Source is an explicit choice. PHP defaults to Data."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_pdf_aconformance_level"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setPdfAConformanceLevel(string $pdfAConformanceLevel)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.get_pdf_aconformance_level"
 upstream = "ZugferdDocumentPdfBuilderAbstract::getPdfAConformanceLevel()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_pdf_aconformance_level_to_accessible"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setPdfAConformanceLevelToAccessible()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_pdf_aconformance_level_to_basic"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setPdfAConformanceLevelToBasic()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_pdf_aconformance_level_to_unicode"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setPdfAConformanceLevelToUnicode()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_import_pages_as_transparency_group"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setImportPagesAsTransparencyGroup(bool $importPagesAsTransparencyGroup)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Incremental updates reuse the original page tree without reimporting pages as form objects."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.attach_additional_file_by_real_file"
 upstream = "ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByRealFile(string $fullFilename, string $displayName = '', string $relationshipType = '')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.attach_additional_file_by_content"
 upstream = "ZugferdDocumentPdfBuilderAbstract::attachAdditionalFileByContent(string $content, string $filename, string $displayName = '', string $relationshipType = '')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_deterministic_mode_enabled"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setDeterministicModeEnabled(bool $deterministicModeEnabled)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "PDF serialization is deterministic for the same source, XML and metadata. Dates come from the invoice."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_author_template"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAuthorTemplate(string $authorTemplate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use options with a callback and bounded string substitutions for invoice number, kind, seller and date."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_keyword_template"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setKeywordTemplate(string $keywordTemplate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use options with a callback and bounded string substitutions for invoice number, kind, seller and date."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_title_template"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setTitleTemplate(string $titleTemplate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use options with a callback and bounded string substitutions for invoice number, kind, seller and date."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_subject_template"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setSubjectTemplate(string $subjectTemplate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use options with a callback and bounded string substitutions for invoice number, kind, seller and date."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_meta_information_callback"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setMetaInformationCallback(?callable $callback = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use options with a callback and bounded string substitutions for invoice number, kind, seller and date."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.set_attachment_pane_visibility"
 upstream = "ZugferdDocumentPdfBuilderAbstract::setAttachmentPaneVisibility(bool $attachmentPaneVisibility)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.get_attachment_pane_is_visible"
 upstream = "ZugferdDocumentPdfBuilderAbstract::getAttachmentPaneIsVisible()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.show_attachment_pane"
 upstream = "ZugferdDocumentPdfBuilderAbstract::showAttachmentPane()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_builder_abstract.hide_attachment_pane"
 upstream = "ZugferdDocumentPdfBuilderAbstract::hideAttachmentPane()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_merger.construct"
 upstream = "ZugferdDocumentPdfMerger::__construct(string $xmlDataOrFilename, string $pdfData)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader.read_and_guess_from_file"
 upstream = "ZugferdDocumentPdfReader::readAndGuessFromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader.read_and_guess_from_content"
 upstream = "ZugferdDocumentPdfReader::readAndGuessFromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader.get_xml_from_file"
 upstream = "ZugferdDocumentPdfReader::getXmlFromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader.get_xml_from_content"
 upstream = "ZugferdDocumentPdfReader::getXmlFromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.from_file"
 upstream = "ZugferdDocumentPdfReaderExt::fromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.from_content"
 upstream = "ZugferdDocumentPdfReaderExt::fromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.read_and_guess_from_file"
 upstream = "ZugferdDocumentPdfReaderExt::readAndGuessFromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.read_and_guess_from_content"
 upstream = "ZugferdDocumentPdfReaderExt::readAndGuessFromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.get_invoice_document_content_from_file"
 upstream = "ZugferdDocumentPdfReaderExt::getInvoiceDocumentContentFromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.get_invoice_document_content_from_content"
 upstream = "ZugferdDocumentPdfReaderExt::getInvoiceDocumentContentFromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.get_additional_document_contents_from_file"
 upstream = "ZugferdDocumentPdfReaderExt::getAdditionalDocumentContentsFromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.get_additional_document_contents_from_content"
 upstream = "ZugferdDocumentPdfReaderExt::getAdditionalDocumentContentsFromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.resolve_invoice_document_reader"
 upstream = "ZugferdDocumentPdfReaderExt::resolveInvoiceDocumentReader()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.resolve_invoice_document_content"
 upstream = "ZugferdDocumentPdfReaderExt::resolveInvoiceDocumentContent()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_pdf_reader_ext.resolve_additional_document_contents"
 upstream = "ZugferdDocumentPdfReaderExt::resolveAdditionalDocumentContents()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_profile_converter.convert_from_file_to_file"
 upstream = "ZugferdDocumentProfileConverter::convertFromFileToFile(string $fromFilename, string $toFile, int $newProfileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Convert the supported CII fields in memory and regenerate the profile context. Unknown extensions are omitted. The caller handles files."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_profile_converter.convert_from_file_to_string"
 upstream = "ZugferdDocumentProfileConverter::convertFromFileToString(string $fromFilename, int $newProfileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Convert the supported CII fields in memory and regenerate the profile context. Unknown extensions are omitted. The caller handles files."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_profile_converter.convert_from_content_to_file"
 upstream = "ZugferdDocumentProfileConverter::convertFromContentToFile(string $fromContent, string $toFile, int $newProfileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Convert the supported CII fields in memory and regenerate the profile context. Unknown extensions are omitted. The caller handles files."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_profile_converter.convert_from_content_to_string"
 upstream = "ZugferdDocumentProfileConverter::convertFromContentToString(string $fromContent, int $newProfileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Convert the supported CII fields in memory and regenerate the profile context. Unknown extensions are omitted. The caller handles files."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_reader.read_and_guess_from_file"
 upstream = "ZugferdDocumentReader::readAndGuessFromFile(string $xmlFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Parse and return exact XML bytes in memory. Applications open files and manage persistence."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "document_reader.read_and_guess_from_content"
@@ -1773,8 +1905,9 @@ tests = ["crates/laravel-rust-zugferd/tests/conformance.rs::php_reader", "confor
 [[ability]]
 id = "document_reader.set_binary_data_directory"
 upstream = "ZugferdDocumentReader::setBinaryDataDirectory(string $binaryDataDirectory)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Keep attachments in memory. The caller controls where they are saved."
 
 [[ability]]
 id = "document_reader.get_document_information"
@@ -3259,1316 +3392,1104 @@ tests = ["crates/laravel-rust-zugferd/tests/profiles.rs::php_profiles", "conform
 [[ability]]
 id = "kosit_validator.construct"
 upstream = "ZugferdKositValidator::__construct($document = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.from_string"
 upstream = "ZugferdKositValidator::fromString(string $document)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.from_zugferd_document"
 upstream = "ZugferdKositValidator::fromZugferdDocument(ZugferdDocument $zugferdDocument)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_document"
 upstream = "ZugferdKositValidator::setDocument($document)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_base_directory"
 upstream = "ZugferdKositValidator::setBaseDirectory(string $newBaseDirectory)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_download_url"
 upstream = "ZugferdKositValidator::setValidatorDownloadUrl(string $newValidatorDownloadUrl)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_scenario_download_url"
 upstream = "ZugferdKositValidator::setValidatorScenarioDownloadUrl(string $newValidatorScenarioDownloadUrl)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_app_zip_filename"
 upstream = "ZugferdKositValidator::setValidatorAppZipFilename(string $newValidatorAppZipFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_scenario_zip_filename"
 upstream = "ZugferdKositValidator::setValidatorScenarioZipFilename(string $newValidatorScenarioZipFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_app_jar_filename"
 upstream = "ZugferdKositValidator::setValidatorAppJarFilename(string $newValidatorAppJarFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_validator_app_scenario_filename"
 upstream = "ZugferdKositValidator::setValidatorAppScenarioFilename(string $newValidatorAppScenarioFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.disable_cleanup"
 upstream = "ZugferdKositValidator::disableCleanup()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.enable_cleanup"
 upstream = "ZugferdKositValidator::enableCleanup()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.disable_remote_mode"
 upstream = "ZugferdKositValidator::disableRemoteMode()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.enable_remote_mode"
 upstream = "ZugferdKositValidator::enableRemoteMode()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_remote_mode_host"
 upstream = "ZugferdKositValidator::setRemoteModeHost(string $remoteModeHost)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.set_remote_mode_port"
 upstream = "ZugferdKositValidator::setRemoteModePort(int $remoteModePort)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_remote_mode_url"
 upstream = "ZugferdKositValidator::getRemoteModeUrl()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.validate"
 upstream = "ZugferdKositValidator::validate()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_validation_errors"
 upstream = "ZugferdKositValidator::getValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_no_validation_errors"
 upstream = "ZugferdKositValidator::hasNoValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_validation_errors"
 upstream = "ZugferdKositValidator::hasValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_validation_warnings"
 upstream = "ZugferdKositValidator::getValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_no_validation_warnings"
 upstream = "ZugferdKositValidator::hasNoValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_validation_warnings"
 upstream = "ZugferdKositValidator::hasValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_validation_information"
 upstream = "ZugferdKositValidator::getValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_no_validation_information"
 upstream = "ZugferdKositValidator::hasNoValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_validation_information"
 upstream = "ZugferdKositValidator::hasValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_process_errors"
 upstream = "ZugferdKositValidator::getProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_no_process_errors"
 upstream = "ZugferdKositValidator::hasNoProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.has_process_errors"
 upstream = "ZugferdKositValidator::hasProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "kosit_validator.get_process_output"
 upstream = "ZugferdKositValidator::getProcessOutput()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
-id = "object_helper.construct"
-upstream = "ZugferdObjectHelper::__construct(int $profile)"
-status = "planned"
+id = "object_helper"
+upstream = "ZugferdObjectHelper (all PHP factory and reflection operations)"
+status = "diverged"
 core = false
-
-[[ability]]
-id = "object_helper.get_document_code_type"
-upstream = "ZugferdObjectHelper::getDocumentCodeType(?string $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_id_type"
-upstream = "ZugferdObjectHelper::getIdType(?string $value = null, ?string $schemeId = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_text_type"
-upstream = "ZugferdObjectHelper::getTextType(?string $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_code_type"
-upstream = "ZugferdObjectHelper::getCodeType(?string $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_code_type2"
-upstream = "ZugferdObjectHelper::getCodeType2(?string $value = null, ?string $listID = null, ?string $listVersionID = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_indicator_type"
-upstream = "ZugferdObjectHelper::getIndicatorType(?bool $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_note_type"
-upstream = "ZugferdObjectHelper::getNoteType(?string $content = null, ?string $contentCode = null, ?string $subjectCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_formatted_date_time_type"
-upstream = "ZugferdObjectHelper::getFormattedDateTimeType(?DateTimeInterface $dateTime = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_date_time_type"
-upstream = "ZugferdObjectHelper::getDateTimeType(?DateTimeInterface $dateTime = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_date_type"
-upstream = "ZugferdObjectHelper::getDateType(?DateTimeInterface $dateTime = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_amount_type"
-upstream = "ZugferdObjectHelper::getAmountType(?float $value, ?string $currencyCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_percent_type"
-upstream = "ZugferdObjectHelper::getPercentType(?float $value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_quantity_type"
-upstream = "ZugferdObjectHelper::getQuantityType(?float $value, ?string $unitCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_measure_type"
-upstream = "ZugferdObjectHelper::getMeasureType(?float $value, ?string $unitCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_numeric_type"
-upstream = "ZugferdObjectHelper::getNumericType(?float $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_tax_category_code_type"
-upstream = "ZugferdObjectHelper::getTaxCategoryCodeType(?string $taxCategoryCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_tax_type_code_type"
-upstream = "ZugferdObjectHelper::getTaxTypeCodeType(?string $taxTypeCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_time_reference_code_type"
-upstream = "ZugferdObjectHelper::getTimeReferenceCodeType(?string $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_specified_period_type"
-upstream = "ZugferdObjectHelper::getSpecifiedPeriodType(?DateTimeInterface $startDate = null, ?DateTimeInterface $endDate = null, ?DateTimeInterface $completeDate = null, ?string $description = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_binary_object_type"
-upstream = "ZugferdObjectHelper::getBinaryObjectType(?string $binaryData = null, ?string $mimetype = null, ?string $filename = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_referenced_document_type"
-upstream = "ZugferdObjectHelper::getReferencedDocumentType(?string $issuerAssignedId = null, ?string $uriId = null, ?string $lineId = null, ?string $typeCode = null, $name = null, ?string $refTypeCode = null, ?DateTimeInterface $issueDate = null, ?string $binaryDataFilename = null, ?string $base64EncodedData = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_country_idtype"
-upstream = "ZugferdObjectHelper::getCountryIDType(?string $id = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_country_type"
-upstream = "ZugferdObjectHelper::getTradeCountryType(?string $id = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_cross_industry_invoice"
-upstream = "ZugferdObjectHelper::getCrossIndustryInvoice()"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_party"
-upstream = "ZugferdObjectHelper::getTradeParty(?string $name = null, ?string $id = null, ?string $description = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_party_allow_empty"
-upstream = "ZugferdObjectHelper::getTradePartyAllowEmpty(?string $name = null, ?string $id = null, ?string $description = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_address"
-upstream = "ZugferdObjectHelper::getTradeAddress(?string $lineOne = null, ?string $lineTwo = null, ?string $lineThree = null, ?string $postCode = null, ?string $city = null, ?string $country = null, ?string $subDivision = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_legal_organization"
-upstream = "ZugferdObjectHelper::getLegalOrganization(?string $legalOrgId = null, ?string $legalOrgType = null, ?string $legalOrgName = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_contact"
-upstream = "ZugferdObjectHelper::getTradeContact(?string $contactPersonName = null, ?string $contactDepartmentName = null, ?string $contactPhoneNo = null, ?string $contactFaxNo = null, ?string $contactEmailAddress = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_universal_communication_type"
-upstream = "ZugferdObjectHelper::getUniversalCommunicationType(?string $number = null, ?string $uriId = null, ?string $uriScheme = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_tax_registration_type"
-upstream = "ZugferdObjectHelper::getTaxRegistrationType(?string $taxRegType = null, ?string $taxRegId = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_delivery_terms_type"
-upstream = "ZugferdObjectHelper::getTradeDeliveryTermsType(?string $code = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_delivery_terms_code_type"
-upstream = "ZugferdObjectHelper::getTradeDeliveryTermsCodeType(?string $code = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_procuring_project_type"
-upstream = "ZugferdObjectHelper::getProcuringProjectType(?string $id = null, ?string $name = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_supply_chain_event_type"
-upstream = "ZugferdObjectHelper::getSupplyChainEventType(?DateTimeInterface $date = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_settlement_financial_card_type"
-upstream = "ZugferdObjectHelper::getTradeSettlementFinancialCardType(?string $type = null, ?string $id = null, ?string $holderName = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_debtor_financial_account_type"
-upstream = "ZugferdObjectHelper::getDebtorFinancialAccountType(?string $iban = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_creditor_financial_account_type"
-upstream = "ZugferdObjectHelper::getCreditorFinancialAccountType(?string $iban = null, ?string $accountName = null, ?string $proprietaryId = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_creditor_financial_institution_type"
-upstream = "ZugferdObjectHelper::getCreditorFinancialInstitutionType(?string $bic = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_settlement_payment_means_type"
-upstream = "ZugferdObjectHelper::getTradeSettlementPaymentMeansType(?string $typeCode = null, ?string $information = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_payment_terms_type"
-upstream = "ZugferdObjectHelper::getTradePaymentTermsType(?string $description = null, ?DateTimeInterface $dueDate = null, ?string $directDebitMandateID = null, ?float $partialPaymentAmount = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_payment_discount_terms_type"
-upstream = "ZugferdObjectHelper::getTradePaymentDiscountTermsType(?DateTimeInterface $basisDateTime = null, ?float $basisPeriodMeasureValue = null, ?string $basisPeriodMeasureUnitCode = null, ?float $basisAmount = null, ?float $calculationPercent = null, ?float $actualDiscountAmount = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_payment_penalty_terms_type"
-upstream = "ZugferdObjectHelper::getTradePaymentPenaltyTermsType(?DateTimeInterface $basisDateTime = null, ?float $basisPeriodMeasureValue = null, ?string $basisPeriodMeasureUnitCode = null, ?float $basisAmount = null, ?float $calculationPercent = null, ?float $actualPenaltyAmount = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_tax_type"
-upstream = "ZugferdObjectHelper::getTradeTaxType(?string $categoryCode = null, ?string $typeCode = null, ?float $basisAmount = null, ?float $calculatedAmount = null, ?float $rateApplicablePercent = null, ?string $exemptionReason = null, ?string $exemptionReasonCode = null, ?float $lineTotalBasisAmount = null, ?float $allowanceChargeBasisAmount = null, ?DateTimeInterface $taxPointDate = null, ?string $dueDateTypeCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_allowance_charge_type"
-upstream = "ZugferdObjectHelper::getTradeAllowanceChargeType(?float $actualAmount = null, ?bool $isCharge = null, ?string $taxTypeCode = null, ?string $taxCategoryCode = null, ?float $rateApplicablePercent = null, ?float $sequence = null, ?float $calculationPercent = null, ?float $basisAmount = null, ?float $basisQuantity = null, ?string $basisQuantityUnitCode = null, ?string $reasonCode = null, ?string $reason = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_logistics_service_charge_type"
-upstream = "ZugferdObjectHelper::getLogisticsServiceChargeType(?string $description = null, ?float $appliedAmount = null, ?array $taxTypeCodes = null, ?array $taxCategoryCodes = null, ?array $rateApplicablePercents = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_settlement_header_monetary_summation_type"
-upstream = "ZugferdObjectHelper::getTradeSettlementHeaderMonetarySummationType(?float $grandTotalAmount = null, ?float $duePayableAmount = null, ?float $lineTotalAmount = null, ?float $chargeTotalAmount = null, ?float $allowanceTotalAmount = null, ?float $taxBasisTotalAmount = null, ?float $taxTotalAmount = null, ?float $roundingAmount = null, ?float $totalPrepaidAmount = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_settlement_header_monetary_summation_type_only"
-upstream = "ZugferdObjectHelper::getTradeSettlementHeaderMonetarySummationTypeOnly()"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_accounting_account_type"
-upstream = "ZugferdObjectHelper::getTradeAccountingAccountType(?string $id = null, ?string $typeCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_document_line_document_type"
-upstream = "ZugferdObjectHelper::getDocumentLineDocumentType(?string $lineId = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_supply_chain_trade_line_item_type"
-upstream = "ZugferdObjectHelper::getSupplyChainTradeLineItemType(?string $lineId = null, ?string $lineStatusCode = null, ?string $lineStatusReasonCode = null, bool $isTextPosition = false)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_product_type"
-upstream = "ZugferdObjectHelper::getTradeProductType(?string $name = null, ?string $description = null, ?string $sellerAssignedID = null, ?string $buyerAssignedID = null, ?string $globalIDType = null, ?string $globalID = null, ?string $industryAssignedID = null, ?string $modelID = null, ?string $batchID = null, ?string $brandName = null, ?string $modelName = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_product_characteristic_type"
-upstream = "ZugferdObjectHelper::getProductCharacteristicType(?string $typeCode = null, ?string $description = null, ?float $valueMeasure = null, ?string $valueMeasureUnitCode = null, ?string $value = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_product_classification_type"
-upstream = "ZugferdObjectHelper::getProductClassificationType(?string $classCode = null, ?string $className = null, ?string $listID = null, ?string $listVersionID = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_referenced_product_type"
-upstream = "ZugferdObjectHelper::getReferencedProductType(?string $globalID, ?string $globalIDType, ?string $sellerAssignedID, ?string $buyerAssignedID, ?string $industryAssignedID, ?string $name, ?string $description, ?float $unitQuantity, ?string $unitCode)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_price_type"
-upstream = "ZugferdObjectHelper::getTradePriceType(?float $amount = null, ?float $basisQuantity = null, ?string $basisQuantityUnitCode = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_trade_settlement_line_monetary_summation_type"
-upstream = "ZugferdObjectHelper::getTradeSettlementLineMonetarySummationType(?float $lineTotalAmount = null, ?float $chargeTotalAmount = null, ?float $allowanceTotalAmount = null, ?float $taxTotalAmount = null, ?float $grandTotalAmount = null, ?float $totalAllowanceChargeAmount = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_tax_applicable_trade_currency_exchange_type"
-upstream = "ZugferdObjectHelper::getTaxApplicableTradeCurrencyExchangeType(?string $sourceCurrencyCode = null, ?string $targetCurrencyCode = null, ?float $rate = null, ?DateTimeInterface $rateDateTime = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.to_date_time"
-upstream = "ZugferdObjectHelper::toDateTime(?string $dateTimeString, ?string $format)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.get_rate_type"
-upstream = "ZugferdObjectHelper::getRateType(?float $rateValue)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.create_class_instance"
-upstream = "ZugferdObjectHelper::createClassInstance($classname, $constructorvalue = null)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call"
-upstream = "ZugferdObjectHelper::tryCall($instance, string $method, $value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call_all"
-upstream = "ZugferdObjectHelper::tryCallAll($instance, array $methods, $value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call_and_return"
-upstream = "ZugferdObjectHelper::tryCallAndReturn($instance, string $method)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call_by_path"
-upstream = "ZugferdObjectHelper::tryCallByPath($instance, string $methods, $value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call_by_path_and_return"
-upstream = "ZugferdObjectHelper::tryCallByPathAndReturn($instance, string $methods)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.try_call_if_method_exists"
-upstream = "ZugferdObjectHelper::tryCallIfMethodExists($instance, string $methodToLookFor, string $methodToCall, $value, $value2)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.ensure_string_array"
-upstream = "ZugferdObjectHelper::ensureStringArray($input)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.ensure_array"
-upstream = "ZugferdObjectHelper::ensureArray($value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.is_null_or_empty"
-upstream = "ZugferdObjectHelper::isNullOrEmpty($value)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.is_all_null_or_empty"
-upstream = "ZugferdObjectHelper::isAllNullOrEmpty(array $args)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.is_one_null_or_empty"
-upstream = "ZugferdObjectHelper::isOneNullOrEmpty(array $args)"
-status = "planned"
-core = false
-
-[[ability]]
-id = "object_helper.method_exists"
-upstream = "ZugferdObjectHelper::methodExists($instance, $method)"
-status = "planned"
-core = false
+reason = "Typed inputs, profile-specific field bindings and native XML nodes replace the PHP class factory and reflection API."
+tests = ["crates/laravel-rust-zugferd/tests/conformance.rs::php_setters"]
 
 [[ability]]
 id = "package_version.get_installed_version"
 upstream = "ZugferdPackageVersion::getInstalledVersion()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Expose the native package version without querying Composer."
 
 [[ability]]
 id = "pdf_validator.from_file"
 upstream = "ZugferdPdfValidator::fromFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.from_content"
 upstream = "ZugferdPdfValidator::fromContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.set_pdf_content"
 upstream = "ZugferdPdfValidator::setPdfContent(string $pdfContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.set_base_directory"
 upstream = "ZugferdPdfValidator::setBaseDirectory(string $newBaseDirectory)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.set_validator_download_url"
 upstream = "ZugferdPdfValidator::setValidatorDownloadUrl(string $newValidatorDownloadUrl)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.set_validator_app_zip_filename"
 upstream = "ZugferdPdfValidator::setValidatorAppZipFilename(string $newValidatorAppZipFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.set_validator_ruleset"
 upstream = "ZugferdPdfValidator::setValidatorRuleset(string $newVlidatorRuleset)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.disable_cleanup"
 upstream = "ZugferdPdfValidator::disableCleanup()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.enable_cleanup"
 upstream = "ZugferdPdfValidator::enableCleanup()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.validate"
 upstream = "ZugferdPdfValidator::validate()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.get_validation_errors"
 upstream = "ZugferdPdfValidator::getValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_no_validation_errors"
 upstream = "ZugferdPdfValidator::hasNoValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_validation_errors"
 upstream = "ZugferdPdfValidator::hasValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.get_validation_warnings"
 upstream = "ZugferdPdfValidator::getValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_no_validation_warnings"
 upstream = "ZugferdPdfValidator::hasNoValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_validation_warnings"
 upstream = "ZugferdPdfValidator::hasValidationWarnings()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.get_validation_information"
 upstream = "ZugferdPdfValidator::getValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_no_validation_information"
 upstream = "ZugferdPdfValidator::hasNoValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_validation_information"
 upstream = "ZugferdPdfValidator::hasValidationInformation()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.get_process_errors"
 upstream = "ZugferdPdfValidator::getProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_no_process_errors"
 upstream = "ZugferdPdfValidator::hasNoProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.has_process_errors"
 upstream = "ZugferdPdfValidator::hasProcessErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_validator.get_process_output"
 upstream = "ZugferdPdfValidator::getProcessOutput()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "pdf_writer.set_pdf_version"
 upstream = "ZugferdPdfWriter::setPdfVersion($version = '1.3', $binary_data = false)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The incremental catalog selects PDF 1.7 for PDF/A-3. The original source header is preserved."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "pdf_writer.attach"
 upstream = "ZugferdPdfWriter::attach($file, $name = '', $desc = '', $relationship = 'Unspecified', $mimetype = '', $isUTF8 = false)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "pdf_writer.open_attachment_pane"
 upstream = "ZugferdPdfWriter::openAttachmentPane()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "pdf_writer.add_metadata_description_node"
 upstream = "ZugferdPdfWriter::addMetadataDescriptionNode($description)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a fixed XMP extension schema and typed metadata. Arbitrary XML injection and PHP library branding are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "pdf_writer.set_pdf_metadata_infos"
 upstream = "ZugferdPdfWriter::setPdfMetadataInfos(array &$metaDataInfos)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "pdf_writer.set_deterministic_mode_enabled"
 upstream = "ZugferdPdfWriter::setDeterministicModeEnabled(bool $deterministicModeEnabled)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "PDF serialization is deterministic for the same source, XML and metadata. Dates come from the invoice."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "profile_resolver.resolve"
 upstream = "ZugferdProfileResolver::resolve(string $xmlContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "profile_resolver.resolve_profile_id"
 upstream = "ZugferdProfileResolver::resolveProfileId(string $xmlContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "profile_resolver.resolve_profile_def"
 upstream = "ZugferdProfileResolver::resolveProfileDef(string $xmlContent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "profile_resolver.resolve_by_id"
 upstream = "ZugferdProfileResolver::resolveById(int $profileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "profile_resolver.resolve_profile_def_by_id"
 upstream = "ZugferdProfileResolver::resolveProfileDefById(int $profileId)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Resolve a typed Profile from the document or guideline and expose its XML and PDF identifiers. PHP asset paths are omitted."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "settings.get_amount_decimals"
 upstream = "ZugferdSettings::getAmountDecimals()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_amount_decimals"
 upstream = "ZugferdSettings::setAmountDecimals(int $amountDecimals)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_quantity_decimals"
 upstream = "ZugferdSettings::getQuantityDecimals()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_quantity_decimals"
 upstream = "ZugferdSettings::setQuantityDecimals(int $quantityDecimals)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_percent_decimals"
 upstream = "ZugferdSettings::getPercentDecimals()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_percent_decimals"
 upstream = "ZugferdSettings::setPercentDecimals(int $percentDecimals)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_measure_decimals"
 upstream = "ZugferdSettings::getMeasureDecimals()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_measure_decimals"
 upstream = "ZugferdSettings::setMeasureDecimals(int $measureDecimals)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_decimal_separator"
 upstream = "ZugferdSettings::getDecimalSeparator()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_decimal_separator"
 upstream = "ZugferdSettings::setDecimalSeparator(string $decimalSeparator)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_thousands_separator"
 upstream = "ZugferdSettings::getThousandsSeparator()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_thousands_separator"
 upstream = "ZugferdSettings::setThousandsSeparator(string $thousandsSeparator)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_icc_profile_filename"
 upstream = "ZugferdSettings::getIccProfileFilename()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.set_icc_profile_filename"
 upstream = "ZugferdSettings::setIccProfileFilename(string $iccProfileFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_xmp_meta_data_filename"
 upstream = "ZugferdSettings::getXmpMetaDataFilename()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.set_xmp_meta_data_filename"
 upstream = "ZugferdSettings::setXmpMetaDataFilename(string $xmpMetaDataFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_special_decimal_places_maps"
 upstream = "ZugferdSettings::getSpecialDecimalPlacesMaps()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.get_special_decimal_places_map"
 upstream = "ZugferdSettings::getSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_special_decimal_places_maps"
 upstream = "ZugferdSettings::setSpecialDecimalPlacesMaps(array $specialDecimalPlacesMaps)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.add_special_decimal_places_map"
 upstream = "ZugferdSettings::addSpecialDecimalPlacesMap(string $nodePath, int $defaultDecimalPlaces)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_unit_amount_decimals"
 upstream = "ZugferdSettings::setUnitAmountDecimals(int $defaultDecimalPlaces)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Pass Settings to a builder. Decimal precision is bounded to twelve places and uses canonical CII paths. No process-wide mutable state."
 
 [[ability]]
 id = "settings.set_serializer_cache_directory"
 upstream = "ZugferdSettings::setSerializerCacheDirectory(string $serializerCacheDirectoty)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_serializer_cache_directory"
 upstream = "ZugferdSettings::getSerializerCacheDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.has_serializer_cache_directory"
 upstream = "ZugferdSettings::hasSerializerCacheDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_root_directory"
 upstream = "ZugferdSettings::getRootDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_source_directory"
 upstream = "ZugferdSettings::getSourceDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_asset_directory"
 upstream = "ZugferdSettings::getAssetDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_yaml_directory"
 upstream = "ZugferdSettings::getYamlDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_validation_directory"
 upstream = "ZugferdSettings::getValidationDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_schema_directory"
 upstream = "ZugferdSettings::getSchemaDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_schematron_directory"
 upstream = "ZugferdSettings::getSchematronDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_xslt_directory"
 upstream = "ZugferdSettings::getXsltDirectory()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_full_icc_profile_filename"
 upstream = "ZugferdSettings::getFullIccProfileFilename()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_full_xmp_meta_data_filename"
 upstream = "ZugferdSettings::getFullXmpMetaDataFilename()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.set_pdf_parser_config"
 upstream = "ZugferdSettings::setPdfParserConfig(Config $config)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "settings.get_pdf_parser_config"
 upstream = "ZugferdSettings::getPdfParserConfig()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "No serializer cache or schema installation is needed. The ICC and XMP assets are embedded. PDF parsing uses bounded library defaults."
 
 [[ability]]
 id = "xsd_validator.construct"
 upstream = "ZugferdXsdValidator::__construct(ZugferdDocument $document)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.validate"
 upstream = "ZugferdXsdValidator::validate()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.validation_pased"
 upstream = "ZugferdXsdValidator::validationPased()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.validation_failed"
 upstream = "ZugferdXsdValidator::validationFailed()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.has_no_validation_errors"
 upstream = "ZugferdXsdValidator::hasNoValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.has_validation_errors"
 upstream = "ZugferdXsdValidator::hasValidationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "xsd_validator.validation_errors"
 upstream = "ZugferdXsdValidator::validationErrors()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "The host supplies a validator callback and owns local executable paths, timeouts, reports and rule versions. The package never downloads or starts external programs."
+tests = ["crates/laravel-rust-zugferd/src/xml.rs::profiles"]
 
 [[ability]]
 id = "quick_descriptor.do_create_new"
 upstream = "ZugferdQuickDescriptor::doCreateNew()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "quick_descriptor.do_create_invoice"
 upstream = "ZugferdQuickDescriptor::doCreateInvoice(string $invoiceNo, DateTime $invoiceDate, string $currency, ?string $invoiceNoReference = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "quick_descriptor.do_create_credit_memo"
 upstream = "ZugferdQuickDescriptor::doCreateCreditMemo(string $creditMemoNo, DateTime $invoiceDate, string $currency, string $creditMemoNoReference = '')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_terms"
 upstream = "ZugferdQuickDescriptor::doSetPaymentTerms(string $description, ?DateTime $dueDate = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_means_for_debit_transfer"
 upstream = "ZugferdQuickDescriptor::doSetPaymentMeansForDebitTransfer(bool $isSEPA, string $buyerIban)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_means_for_credit_transfer"
 upstream = "ZugferdQuickDescriptor::doSetPaymentMeansForCreditTransfer(bool $isSEPA, string $payeeIban, ?string $payeeAccountName = null, ?string $payeePropId = null, ?string $payeeBic = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_means_for_bank_card"
 upstream = "ZugferdQuickDescriptor::doSetPaymentMeansForBankCard(string $cardType, string $cardId, string $cardHolderName)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_means_for_credit_card"
 upstream = "ZugferdQuickDescriptor::doSetPaymentMeansForCreditCard(string $cardType, string $cardId, string $cardHolderName)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_payment_means_for_debit_card"
 upstream = "ZugferdQuickDescriptor::doSetPaymentMeansForDebitCard(string $cardType, string $cardId, string $cardHolderName)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_note"
 upstream = "ZugferdQuickDescriptor::doAddNote(string $note, ?string $subjectCode = null, ?string $contentCode = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_buyer_order_reference_document"
 upstream = "ZugferdQuickDescriptor::doSetBuyerOrderReferenceDocument(string $orderNo, DateTime $orderDate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_additional_referenced_document"
 upstream = "ZugferdQuickDescriptor::doAddAdditionalReferencedDocument(string $issuerAssignedID, ?DateTime $issueDateTime = null, ?string $typeCode = null, ?string $name = null, ?string $referenceTypeCode = null, ?string $filename = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Supply a name and base64 content instead of opening a path from the descriptor."
 
 [[ability]]
 id = "quick_descriptor.do_set_delivery_note_reference_document"
 upstream = "ZugferdQuickDescriptor::doSetDeliveryNoteReferenceDocument(string $deliveryNoteNo, DateTime $deliveryNoteDate)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_invoice_referenced_document"
 upstream = "ZugferdQuickDescriptor::doSetInvoiceReferencedDocument(string $id, ?DateTime $issueDateTime = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_specified_procuring_project"
 upstream = "ZugferdQuickDescriptor::doSetSpecifiedProcuringProject(string $id, string $name)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_supply_chain_event"
 upstream = "ZugferdQuickDescriptor::doSetSupplyChainEvent(?DateTime $date)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_buyer"
 upstream = "ZugferdQuickDescriptor::doSetBuyer(string $name, string $postcode, string $city, string $street, string $country, ?string $buyerReference = null, ?string $id = null, ?string $globalID = null, ?string $globalIDscheme = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "quick_descriptor.do_set_buyer_contact"
 upstream = "ZugferdQuickDescriptor::doSetBuyerContact(string $name, ?string $orgunit = null, ?string $emailAddress = null, ?string $phoneno = null, ?string $faxno = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_buyer_tax_registration"
 upstream = "ZugferdQuickDescriptor::doAddBuyerTaxRegistration(string $no, string $schemeID)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_buyer_electronic_communication"
 upstream = "ZugferdQuickDescriptor::doSetBuyerElectronicCommunication(string $uri, string $uriScheme = 'EM')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_seller"
 upstream = "ZugferdQuickDescriptor::doSetSeller(string $name, string $postcode, string $city, string $street, string $country, ?string $id = null, ?string $globalID = null, ?string $globalIDscheme = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "quick_descriptor.do_set_seller_contact"
 upstream = "ZugferdQuickDescriptor::doSetSellerContact(string $name, ?string $orgunit = null, ?string $emailAddress = null, ?string $phoneno = null, ?string $faxno = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_seller_tax_registration"
 upstream = "ZugferdQuickDescriptor::doAddSellerTaxRegistration(string $no, string $schemeID)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_seller_electronic_communication"
 upstream = "ZugferdQuickDescriptor::doSetSellerElectronicCommunication(string $uri, string $uriScheme = 'EM')"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_trade_line_comment_item"
 upstream = "ZugferdQuickDescriptor::doAddTradeLineCommentItem(string $lineId, string $comment)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_trade_line_item"
 upstream = "ZugferdQuickDescriptor::doAddTradeLineItem(string $lineId, string $productName, float $unitPrice, float $quantity, string $unitCode, float $allowanceChargeAmount, string $allowanceChargeReason, string $taxCategoryCode, string $taxTypeCode, float $taxPercent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_document_position_note"
 upstream = "ZugferdQuickDescriptor::doSetDocumentPositionNote(string $content)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_trade_line_item_with_surcharge"
 upstream = "ZugferdQuickDescriptor::doAddTradeLineItemWithSurcharge(string $lineId, string $productName, float $unitPrice, float $chargeAmount, string $chargeReason, float $quantity, string $unitCode, string $taxCategoryCode, string $taxTypeCode, float $taxPercent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_trade_line_item_with_discount"
 upstream = "ZugferdQuickDescriptor::doAddTradeLineItemWithDiscount(string $lineId, string $productName, float $unitPrice, float $discountAmount, string $discountReason, float $quantity, string $unitCode, string $taxCategoryCode, string $taxTypeCode, float $taxPercent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "quick_descriptor.do_add_logistics_service_charge"
 upstream = "ZugferdQuickDescriptor::doAddLogisticsServiceCharge(float $amount, string $description, string $taxTypeCode, string $taxCategoryCode, float $taxPercent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_trade_allowance_charge"
 upstream = "ZugferdQuickDescriptor::doAddTradeAllowanceCharge(float $actualAmount, string $reason, string $taxCategoryCode, string $taxTypeCode, float $taxPercent)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_applicable_trade_tax"
 upstream = "ZugferdQuickDescriptor::doAddApplicableTradeTax(float $basisAmount, float $percent, string $categoryCode, ?string $typeCode = null, ?float $allowanceChargeBasisAmount = null, ?string $exemptionReasonCode = null, ?string $exemptionReason = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_add_applicable_trade_tax2"
 upstream = "ZugferdQuickDescriptor::doAddApplicableTradeTax2(float $basisAmount, float $calculatedAmount, string $categoryCode, ?string $typeCode = null, ?float $allowanceChargeBasisAmount = null, ?string $exemptionReasonCode = null, ?string $exemptionReason = null)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_vat_exemption_reason"
 upstream = "ZugferdQuickDescriptor::doSetVatExemptionReason(string $taxCategoryCode, string $taxTypeCode, float $taxPercent, string $taxExemptionReasonCode, string $taxExemptionReason)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
 
 [[ability]]
 id = "quick_descriptor.do_set_prepaid_amount"
 upstream = "ZugferdQuickDescriptor::doSetPrepaidAmount(float $totalPrepaidAmount = 0.0)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the profile-based QuickDescriptor with decimal strings and explicit optional arguments. Finishing writes grouped VAT and totals once."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel.create_document_in_minimum_profile"
@@ -4637,8 +4558,10 @@ tests = ["crates/laravel-rust-zugferd/src/adapter.rs::service"]
 [[ability]]
 id = "laravel.read_xml_from_file"
 upstream = "ZugferdLaravel::readXmlFromFile(string $xmlfilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel.read_xml_from_string"
@@ -4651,29 +4574,38 @@ tests = ["crates/laravel-rust-zugferd/src/adapter.rs::service"]
 [[ability]]
 id = "laravel.read_xml_from_pdf_file"
 upstream = "ZugferdLaravel::readXmlFromPdfFile(string $pdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Read bytes into a parsed document and in-memory files. The caller opens paths and handles output."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel.build_merged_pdf_by_document_builder"
 upstream = "ZugferdLaravel::buildMergedPdfByDocumentBuilder(ZugferdDocumentBuilder $zugferdDocumentBuilder, string $originalPdfDataOrPdfFilename, string $toPdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel.build_merged_pdf_by_xml_data_or_xml_filename"
 upstream = "ZugferdLaravel::buildMergedPdfByXmlDataOrXmlFilename(string $xmlDataOrFilename, string $originalPdfDataOrPdfFilename, string $toPdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel.build_merged_pdf"
 upstream = "ZugferdLaravel::buildMergedPdf($xmlContainer, string $originalPdfDataOrPdfFilename, string $toPdfFilename)"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use a single incremental writer with typed options and caller-supplied bytes. Return PDF bytes to the application for storage or delivery."
+tests = ["crates/laravel-rust-zugferd/tests/pdf.rs::hybrid"]
 
 [[ability]]
 id = "laravel_service_provider.register"
 upstream = "ZugferdLaravelServiceProvider::register()"
-status = "planned"
+status = "diverged"
 core = false
+reason = "Use the native Laravel registrar to bind the configured service."

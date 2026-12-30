@@ -1175,8 +1175,9 @@ impl<'a> Element<'a> {
 pub struct Document {
     root: XmlNode,
     profile: Profile,
-    xml: String,
+    pub(crate) xml: String,
 }
+mod paths;
 impl Document {
     /// Resolve the guideline and read an invoice as in readAndGuessFromContent.
     pub fn read(xml: &str) -> Result<Self, Error> {
@@ -1338,6 +1339,93 @@ impl<'a> Element<'a> {
         self.all(path).into_iter().map(Self::text).collect()
     }
 }
+
+impl Document {
+    /// Borrow the exact source XML.
+    pub fn xml(&self) -> &str {
+        &self.xml
+    }
+}
+impl Document {
+    /// Borrow the root element for generic traversal.
+    pub fn root(&self) -> Element<'_> {
+        Element(&self.root)
+    }
+    /// Export an ordered tree retaining repeated elements.
+    pub fn json(&self) -> serde_json::Value {
+        fn walk(x: &XmlNode) -> serde_json::Value {
+            serde_json::json!({"Name":x.local_name,"Text":x.text,"Attributes":x.attributes.iter().map(|(n,v)|serde_json::json!({"Name":n,"Value":v})).collect::<Vec<_>>(),"Children":x.children.iter().map(walk).collect::<Vec<_>>()})
+        }
+        walk(&self.root)
+    }
+    /// Keep only fields available in the target profile. Verify the resulting document separately.
+    pub fn convert(&self, target: Profile) -> Result<String, Error> {
+        if target == self.profile() {
+            return Ok(self.xml.clone());
+        }
+        let mask = match target {
+            Profile::Minimum => 1,
+            Profile::BasicWL => 2,
+            Profile::Basic => 4,
+            Profile::Extended => 16,
+            _ => 8,
+        };
+        let skeleton = crate::Builder::new(target).xml()?;
+        let (context, _) = skeleton
+            .split_once("  <rsm:ExchangedDocument>")
+            .or_else(|| skeleton.split_once("  <rsm:ExchangedDocument/>"))
+            .ok_or(Error::InvalidField("context"))?;
+        let mut out = context.to_owned();
+        fn walk(x: &XmlNode, path: &str, indent: &str, mask: u8, out: &mut String) -> Result<(), Error> {
+            if out.len() > DEFAULT_MAX_XML_BYTES {
+                return Err(Error::InvalidField("converted XML size"));
+            }
+            let path = format!("{path}{}", x.local_name);
+            if paths::mask(&path) & mask == 0 {
+                return Ok(());
+            }
+            let prefix = match x.namespace.as_str() {
+                RAM => "ram",
+                RSM => "rsm",
+                UDT => "udt",
+                QDT => "qdt",
+                _ => return Ok(()),
+            };
+            let tag = format!("{prefix}:{}", x.local_name);
+            out.push_str(&format!("{indent}<{tag}"));
+            for (n, v) in &x.attributes {
+                out.push_str(&format!(" {n}=\"{}\"", quick_xml::escape::escape(v)))
+            }
+            if x.children.is_empty() && x.text.is_empty() {
+                out.push_str("/>\n");
+                return Ok(());
+            }
+            out.push('>');
+            if x.children.is_empty() {
+                out.push_str(&quick_xml::escape::escape(&x.text))
+            } else {
+                out.push('\n');
+                let path = path + "/";
+                let more = format!("{indent}  ");
+                for c in &x.children {
+                    walk(c, &path, &more, mask, out)?
+                }
+                out.push_str(indent)
+            }
+            out.push_str(&format!("</{tag}>\n"));
+            Ok(())
+        }
+        for n in &self.root.children {
+            walk(n, "", "  ", mask, &mut out)?
+        }
+        out.push_str("</rsm:CrossIndustryInvoice>\n");
+        if out.len() > DEFAULT_MAX_XML_BYTES {
+            return Err(Error::InvalidField("converted XML size"));
+        }
+        Ok(out)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

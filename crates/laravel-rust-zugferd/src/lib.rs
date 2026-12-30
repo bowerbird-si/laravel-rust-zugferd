@@ -38,3 +38,6 @@ pub use builder::*;
 /// Optional Laravel for Rust bindings for the XML service.
 #[cfg(feature = "laravel")]
 pub mod adapter;
+
+/// Factur-X and XRechnung PDF attachments.
+pub mod pdf;

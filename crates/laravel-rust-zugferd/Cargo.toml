@@ -15,6 +15,9 @@ homepage.workspace = true
 authors.workspace = true
 
 [dependencies]
+laravel-rust-pdf-merge-core = "0.1.0"
+md-5 = "0.10"
+serde_json = "1"
 laravel-rust = { version = "0.7", default-features = false, optional = true }
 base64 = "0.22"
 quick-xml = { version = "0.41", default-features = false }
@@ -26,5 +29,4 @@ workspace = true
 laravel = ["dep:laravel-rust"]
 
 [dev-dependencies]
-serde_json = "1"
 sha2 = "0.10"

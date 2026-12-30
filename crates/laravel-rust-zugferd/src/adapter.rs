@@ -64,6 +64,27 @@ impl ServiceProvider for Provider {
         });
     }
 }
+
+impl Service {
+    /// Embed XML subject to this service's invoice limit.
+    pub fn attach_pdf(
+        &self,
+        src: &[u8],
+        xml: &str,
+        options: crate::pdf::PdfOptions<'_>,
+    ) -> crate::pdf::PdfResult<Vec<u8>> {
+        self.read_xml(xml)?.attach_pdf(src, options)
+    }
+    /// Read an invoice and its associated files.
+    pub fn read_pdf(&self, src: &[u8]) -> crate::pdf::PdfResult<crate::pdf::InvoicePdf> {
+        let r = crate::pdf::read_pdf(src)?;
+        if self.0.max_bytes > 0 && r.document.xml().len() > self.0.max_bytes {
+            return Err("invoice exceeds service limit".into());
+        }
+        Ok(r)
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

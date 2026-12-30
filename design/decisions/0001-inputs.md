@@ -16,3 +16,13 @@ merge methods. It has no mail or HTTP response helper.
 
 The bounded XML tokenizer comes from laravel-rust-ubl-invoice at
 3da89a885bfbdca6caa4fa36f2aefc47d6ed1d61 (MIT, Bowerbird SI).
+
+## Hybrid invoices
+
+Use the public PDF merge parser at 0.1.0 and append a new catalog and
+cross-reference section. Reuse the page tree. Do not copy PHP assets.
+Generate a matrix/TRC ICC v2 RGB display profile with D50-adapted sRGB
+primaries and 1,024 samples of the sRGB transfer curve per channel.
+The test page is synthetic vector geometry without text or fonts.
+The profile, XMP packet and test PDF are original MIT material.
+Use MD5 only for the PDF embedded-file checksum and document identifier.

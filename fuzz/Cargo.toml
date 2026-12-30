@@ -26,3 +26,17 @@ doc = false
 bench = false
 
 [workspace]
+
+[[bin]]
+name = "pdf_read"
+path = "fuzz_targets/pdf_read.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "pdf_attach"
+path = "fuzz_targets/pdf_attach.rs"
+test = false
+doc = false
+bench = false
